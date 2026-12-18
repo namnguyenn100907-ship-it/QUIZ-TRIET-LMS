@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương I – Quiz Triết Học Mác - Lênin (40 Câu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --ok: #16a34a;
+    --ok-soft: #f0fdf4;
+    --ok-border: #86efac;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --bad-border: #fca5a5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --warn-border: #fcd34d;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --card: #131c31;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #26324d;
+    --accent-soft: rgba(99, 102, 241, 0.14);
+    --accent-border: rgba(129, 140, 248, 0.35);
+    --ok-soft: rgba(22, 163, 74, 0.16);
+    --ok-border: rgba(74, 222, 128, 0.4);
+    --bad-soft: rgba(220, 38, 38, 0.16);
+    --bad-border: rgba(248, 113, 113, 0.4);
+    --warn-soft: rgba(217, 119, 6, 0.16);
+    --warn-border: rgba(251, 191, 36, 0.4);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, select, textarea, input { font-family: inherit; }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1180px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-home {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 10px; font-weight: 600; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    transition: all .15s;
+  }
+  .btn-home:hover { border-color: var(--accent); color: var(--accent); }
+  .ch-pills { display: flex; gap: 6px; }
+  .ch-pill {
+    padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid var(--border); color: var(--muted); transition: all .15s;
+  }
+  .ch-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .ch-pill.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    transition: all .15s;
+  }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .icon-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .icon-btn.primary:hover { background: var(--accent-dark); color: #fff; }
+
+  /* Container */
+  .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
+  .hero {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .hero-badge {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+    background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .hero h1 { font-size: clamp(20px, 3vw, 26px); font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+  .hero p { font-size: 13.5px; opacity: .92; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px;
+  }
+  .tab-btn {
+    cursor: pointer; padding: 9px 16px; border-radius: 10px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-weight: 700; font-size: 14px; transition: all .15s;
+  }
+  .tab-btn.active {
+    background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);
+  }
+  .tab-btn:hover:not(.active) { color: var(--text); background: var(--card); }
+
+  /* Controls bar */
+  .controls {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 16px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ctrl-select {
+    padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .toggle-chip {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+    padding: 6px 11px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); font-size: 12.5px; font-weight: 600; color: var(--muted);
+  }
+  .toggle-chip input { accent-color: var(--accent); cursor: pointer; }
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+    border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent-border);
+    color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px;
+  }
+  .timer-box button {
+    border: none; background: transparent; color: var(--accent); cursor: pointer; font-weight: 800; font-size: 12.5px;
+  }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 16px; }
+  .progress-meta {
+    display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600;
+  }
+  .progress-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width .25s ease; border-radius: 999px; }
+
+  /* Layout */
+  .quiz-grid { display: grid; grid-template-columns: 1fr 290px; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .quiz-grid { grid-template-columns: 1fr; } }
+
+  /* Question Card */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .q-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .q-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-num {
+    font-size: 13px; font-weight: 800; color: #fff; background: var(--accent);
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .q-part {
+    font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg);
+    border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px;
+  }
+  .btn-flag {
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    padding: 5px 11px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--muted); font-size: 12.5px; font-weight: 600;
+  }
+  .btn-flag.flagged { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+  .q-text { font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 18px; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    width: 100%; text-align: left; cursor: pointer;
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 13px 15px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 14.5px; line-height: 1.48; transition: all .14s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .opt .letter {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+  }
+  .opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.selected .letter { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .opt.correct { border-color: var(--ok); background: var(--ok-soft); }
+  .opt.correct .letter { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .opt.wrong .letter { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .opt:disabled { cursor: default; }
+
+  /* Explanation box */
+  .explain-box {
+    margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    font-size: 14px; line-height: 1.6; white-space: pre-wrap;
+  }
+  .explain-title {
+    font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--accent); margin-bottom: 6px;
+  }
+
+  /* Nav Footer */
+  .q-footer {
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+    padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text); transition: all .15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-dark); color: #fff; }
+  .btn-success { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .btn-success:hover { opacity: .92; color: #fff; border-color: var(--ok); }
+
+  /* Sidebar Navigator */
+  .sidebar-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px; box-shadow: var(--shadow); position: sticky; top: 72px;
+  }
+  .sidebar-title { font-size: 13.5px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+  .nav-dot {
+    aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--muted); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; position: relative; transition: all .12s;
+  }
+  .nav-dot:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-dot.current { outline: 2.5px solid var(--accent); outline-offset: 1px; color: var(--text); }
+  .nav-dot.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .nav-dot.correct { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .nav-dot.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .nav-dot.flagged::after {
+    content: ""; position: absolute; top: 2px; right: 2px; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--warn);
+  }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .shortcut-hint {
+    font-size: 11.5px; color: var(--muted); background: var(--bg); border-radius: 9px; padding: 8px 10px; line-height: 1.5;
+  }
+  kbd {
+    font-family: inherit; font-size: 11px; font-weight: 700; padding: 1px 5px;
+    border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--text);
+  }
+
+  /* Results */
+  .result-hero {
+    text-align: center; padding: 28px 20px; border-radius: 16px;
+    background: var(--accent-soft); border: 1px solid var(--accent-border); margin-bottom: 20px;
+  }
+  .score-big { font-size: 48px; font-weight: 800; color: var(--accent); line-height: 1.05; }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0;
+  }
+  @media (max-width: 600px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+  .stat-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center;
+  }
+  .stat-box strong { display: block; font-size: 22px; font-weight: 800; }
+  .stat-box span { font-size: 12px; color: var(--muted); }
+  .review-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 16px; margin-bottom: 12px;
+  }
+  .review-item.ok { border-left: 4px solid var(--ok); }
+  .review-item.bad { border-left: 4px solid var(--bad); }
+  .review-item.skip { border-left: 4px solid var(--warn); }
+
+  /* Custom parser tab */
+  textarea.code-area {
+    width: 100%; min-height: 220px; padding: 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 13.5px; line-height: 1.55; resize: vertical;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+  .out-box {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+  }
+  .out-box-head {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700;
+  }
+  .out-box pre {
+    white-space: pre-wrap; word-break: break-word; font-size: 12.5px; max-height: 280px; overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.5;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    max-width: 920px; width: 100%; max-height: 88vh; overflow: auto; padding: 22px; box-shadow: var(--shadow);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 200;
+    background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(10px);
+    transition: all .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .hidden { display: none !important; }
+  .source-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="nav-left">
+      <a href="index.html" class="btn-home">← Trang chủ</a>
+      <nav class="ch-pills">
+        <a href="chuong1.html" class="ch-pill active">Ch. I (40)</a>
+        <a href="chuong2.html" class="ch-pill ">Ch. II (43)</a>
+        <a href="chuong3.html" class="ch-pill ">Ch. III (32)</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="btnAzotaModal">Xuất Azota</button>
+      <button class="icon-btn" id="btnTheme">Giao diện tối</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="hero-badge">TRIẾT HỌC MÁC – LÊNIN • ĐHBK – ĐHQG TP.HCM</span>
+    <h1>Chương I: Khái luận về Triết học và Triết học Mác – Lênin</h1>
+    <p>Triết học, vấn đề cơ bản, các hình thức chủ nghĩa duy vật, sự ra đời triết học Mác • Tổng cộng <strong>40 câu hỏi</strong> (Phần I LMS: 30 câu • Phần II Cô Trần Thị Hoa: 10 câu)</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="quiz">Làm Quiz (40 câu)</button>
+    <button class="tab-btn" data-tab="custom">Tự tạo Quiz (Dán đề kiểu Azota)</button>
+  </div>
+
+  <!-- TAB 1: QUIZ -->
+  <section id="tab-quiz">
+    <div class="controls">
+      <div class="ctrl-group">
+        <select id="filterPart" class="ctrl-select" title="Lọc phần">
+          <option value="all">Tất cả (40 câu)</option>
+          <option value="1">Phần I – LMS (30 câu)</option>
+          <option value="2">Phần II – Cô Hoa (10 câu)</option>
+        </select>
+        <select id="modeSelect" class="ctrl-select" title="Chế độ làm bài">
+          <option value="practice">Chế độ: Ôn tập (hiện đáp án ngay)</option>
+          <option value="exam">Chế độ: Thi thử (chấm khi nộp bài)</option>
+        </select>
+        <label class="toggle-chip"><input type="checkbox" id="shuffleQ"> Đảo câu</label>
+        <label class="toggle-chip"><input type="checkbox" id="shuffleOpt"> Đảo đáp án</label>
+        <button class="icon-btn" id="btnRestart">Làm mới</button>
+      </div>
+      <div class="timer-box">
+        <span id="timerDisplay">00:00</span>
+        <button id="btnPause" title="Tạm dừng / Tiếp tục">⏸</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressText">Đã trả lời: 0/40</span>
+        <span id="bestBadge"></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div id="quizActiveView" class="quiz-grid">
+      <div class="card">
+        <div class="q-head">
+          <div class="q-badges">
+            <span class="q-num" id="qNum">Câu 1</span>
+            <span class="q-part" id="qPartLabel">Phần I</span>
+          </div>
+          <button class="btn-flag" id="btnFlag">Đánh dấu</button>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsWrap"></div>
+        <div class="explain-box hidden" id="explainBox">
+          <div class="explain-title">Giải thích chi tiết</div>
+          <div id="explainText"></div>
+        </div>
+        <div class="q-footer">
+          <button class="btn" id="btnPrev">← Câu trước</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-success" id="btnSubmit">Nộp bài &amp; Xem kết quả</button>
+            <button class="btn btn-primary" id="btnNext">Câu tiếp →</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar-card">
+        <div class="sidebar-title">
+          <span>Bảng câu hỏi</span>
+          <span id="sidebarCount"></span>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend">
+          <span><i style="background:var(--ok)"></i>Đúng</span>
+          <span><i style="background:var(--bad)"></i>Sai</span>
+          <span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>Đã chọn</span>
+          <span><i style="background:var(--warn)"></i>Đánh dấu</span>
+        </div>
+        <div class="shortcut-hint">
+          Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> chọn đáp án • <kbd>←</kbd>/<kbd>→</kbd> chuyển câu • <kbd>F</kbd> đánh dấu.
+        </div>
+        <p class="source-note">Nguồn: BTTN - Chương I (LMS).docx (30 câu LMS + 10 câu Cô Trần Thị Hoa). Đã hiệu đính ghi chú Câu 24 (đáp án D) và Câu 36.</p>
+      </aside>
+    </div>
+
+    <div id="resultView" class="hidden"></div>
+  </section>
+
+  <!-- TAB 2: CUSTOM PARSER -->
+  <section id="tab-custom" class="hidden">
+    <div class="card">
+      <h2 style="font-size:18px;font-weight:800;margin-bottom:6px;">Tự tạo Quiz từ văn bản kiểu Azota</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">
+        Dán đề có dạng <code>Câu 1: ... A. ... *B. ... Lời giải: ...</code> (hoặc <code>Giải thích:</code> / khối <code>HƯỚNG DẪN GIẢI CHI TIẾT</code> ở cuối đề). Hệ thống tự tách riêng phần lời giải khỏi đáp án D, cho phép làm quiz trực tiếp hoặc copy 2 khối tách riêng để dán vào Azota.
+      </p>
+      <textarea id="customInput" class="code-area" placeholder="Ví dụ:&#10;Câu 1: Vấn đề cơ bản của triết học là mối quan hệ giữa:&#10;A. Tự nhiên và xã hội&#10;*B. Tư duy và tồn tại&#10;C. Vật chất và vận động&#10;D. Ý thức và ngôn ngữ&#10;Lời giải: Theo Ph. Ăngghen, vấn đề cơ bản lớn của mọi triết học là quan hệ giữa tư duy với tồn tại."></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-primary" id="btnParse">Phân tích &amp; Tách lời giải</button>
+        <button class="btn btn-success" id="btnPlayCustom">Làm Quiz từ đề này</button>
+        <button class="btn" id="btnLoadSample">Nạp đề mẫu Chương I</button>
+        <button class="btn" id="btnClearCustom">Xóa bộ đề tự tạo</button>
+      </div>
+      <div id="parseStatus" style="margin-top:10px;font-size:13px;font-weight:600;color:var(--accent);"></div>
+      <div class="two-col">
+        <div class="out-box">
+          <div class="out-box-head">
+            <span>Khối 1: Đề + *Đáp án (dán Azota)</span>
+            <button class="icon-btn" id="btnCopyPart1">Copy</button>
+          </div>
+          <pre id="outAzotaQ"></pre>
+        </div>
+        <div class="out-box">
+          <div class="out-box-head">
+            <span>Khối 2: Lời giải chi tiết tách riêng</span>
+            <button class="icon-btn" id="btnCopyPart2">Copy</button>
+          </div>
+          <pre id="outAzotaExp"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- AZOTA MODAL -->
+<div class="modal-backdrop" id="azotaModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 style="font-size:18px;font-weight:800;">Code chuẩn Azota – Chương I (40 câu)</h2>
+      <button class="icon-btn" id="btnCloseModal">Đóng ✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+      Đã tách riêng <strong>Khối Đề + *Đáp án</strong> (tránh dính lời giải vào câu D) và <strong>Khối Lời giải chi tiết</strong> để bạn dùng linh hoạt khi dán vào Azota hoặc lưu tài liệu.
+    </p>
+    <div class="two-col">
+      <div class="out-box">
+        <div class="out-box-head">
+          <span>Đề + *Đáp án đúng</span>
+          <button class="icon-btn" id="modalCopyQ">Copy</button>
+        </div>
+        <pre id="modalPreQ"></pre>
+      </div>
+      <div class="out-box">
+        <div class="out-box-head">
+          <span>Lời giải chi tiết</span>
+          <button class="icon-btn" id="modalCopyE">Copy</button>
+        </div>
+        <pre id="modalPreE"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_QUESTIONS = [{"id": 1, "part": 1, "label": "Câu 1 (LMS)", "q": "Ở Tây Âu thời trung cổ, khi quyền lực của Giáo hội bao trùm mọi lĩnh vực đời sống xã hội thì đã xảy ra hiện tượng", "options": ["những nội dung chính của triết học là chủ nghĩa mặc khải, chú giải các tín điều tôn giáo theo duy tâm và Nho giáo.", "triết học trở thành nô lệ của thần học, nền triết học tự nhiên bị thay bằng nền triết học kinh viện.", "triết học chịu sự quy định, chi phối của hệ tư tưởng Kitô giáo, Chính thống giáo, Tin lành và Bàlamôn giáo.", "đối tượng của triết học là niềm tin tôn giáo, thiên đường, địa ngục, thuyết địa tâm và chủ nghĩa duy vật."], "answer": 1, "explain": "“Ở Tây Âu thời trung cổ, khi quyền lực của Giáo hội bao trùm mọi lĩnh vực đời sống xã hội thì triết học trở thành nữ tì của thần học. Nền triết học tự nhiên bị thay bằng nền triết học kinh viện”. “Triết học chịu sự quy định và chi phối của hệ tư tưởng Kitô giáo”. “Đối tượng của triết học Kinh viện chỉ tập trung vào các chủ đề như niềm tin tôn giáo, thiên đường, địa ngục, mặc khải hoặc chú giải các tín điều phi thế tục… - những nội dung nặng về tư biện”."}, {"id": 2, "part": 1, "label": "Câu 2 (LMS)", "q": "Trong các tác phẩm nghiên cứu về chủ nghĩa tư bản đương thời, bộ Tư bản được đánh giá là một công trình đồ sộ của Mác về", "options": ["vai trò của nhà nước.", "kinh tế chính trị học.", "đấu tranh giai cấp.", "lịch sử xã hội loài người."], "answer": 1, "explain": "“Bộ Tư bản không chỉ là công trình đồ sộ của C. Mác về kinh tế chính trị học mà còn là sự bổ sung, phát triển của triết học Mác nói riêng, của học thuyết Mác nói chung. V.I. Lênin khẳng định, trong Tư bản “Marx không để lại cho chúng ta “Lôgích học” (với chữ L. viết hoa), nhưng đã để lại cho chúng ta lôgích của “Tư bản””."}, {"id": 3, "part": 1, "label": "Câu 3 (LMS)", "q": "Khi giải quyết vấn đề cơ bản của triết học, chủ nghĩa duy tâm được sắp xếp vào nhóm", "options": ["nhị nguyên luận.", "bất khả tri luận.", "đa nguyên luận.", "nhất nguyên luận."], "answer": 3, "explain": "Trong giáo trình, khi phân loại các trường phái triết học, nó đã giải thích: \"Học thuyết triết học nào chỉ thừa nhận một trong hai thực thể (vật chất hoặc tinh thần) là bản nguyên (nguồn gốc) của thế giới, quyết định sự vận động của thế giới được gọi là nhất nguyên luận (nhất nguyên luận duy vật hoặc nhất nguyên luận duy tâm)\". Chủ nghĩa duy tâm chỉ thừa nhận một thực thể duy nhất là tinh thần/ý thức làm bản nguyên của thế giới, do đó nó thuộc về nhóm nhất nguyên luận.\nNhư vậy:\n- Nhất nguyên luận: Chủ nghĩa Duy Tâm, Chủ nghĩa Duy Vật.\n- Nhị nguyên luận: Vật Chất và Ý Thức cùng tồn tại."}, {"id": 4, "part": 1, "label": "Câu 4 (LMS)", "q": "Triết học Mác - Lênin nhận định mặt trái cơ bản nhất trong sự phát triển của chủ nghĩa tư bản là tình trạng", "options": ["bạo lực, thất nghiệp, nghèo đói tăng nhanh trong toàn xã hội.", "dân chủ hình thức và chính sách ngu dân diễn ra ở khắp nơi.", "thất học, tệ nạn xã hội và phân biệt chủng tộc ngày càng sâu sắc.", "bóc lột, nô dịch, thống trị người lao động ngày càng gay gắt."], "answer": 3, "explain": "Trong triết học Mác - Lênin, mâu thuẫn cốt lõi của chủ nghĩa tư bản là mâu thuẫn giữa tính xã hội hóa ngày càng cao của lực lượng sản xuất với chế độ chiếm hữu tư nhân tư bản chủ nghĩa về tư liệu sản xuất. Mâu thuẫn này biểu hiện về mặt xã hội chính là mâu thuẫn giữa giai cấp vô sản và giai cấp tư sản.\nThực chất của mối quan hệ này là quan hệ bóc lột, trong đó giai cấp tư sản chiếm đoạt giá trị thặng dư do người lao động tạo ra. Các vấn đề như thất nghiệp, nghèo đói, bất công xã hội, hay dân chủ hình thức đều được xem là hệ quả của mối quan hệ bóc lột và thống trị giai cấp này. Do đó, tình trạng bóc lột, thống trị người lao động được coi là mặt trái cơ bản và sâu xa nhất của chủ nghĩa tư bản.\nGiáo trình cũng khẳng định mục tiêu của cách mạng xã hội chủ nghĩa là: “Vĩnh viễn giải phóng toàn thể xã hội khỏi ách bóc lột, ách áp bức”, điều này cho thấy \"bóc lột\" và \"áp bức\" (thống trị) chính là vấn đề căn bản cần giải quyết."}, {"id": 5, "part": 1, "label": "Câu 5 (LMS)", "q": "Sắp xếp theo trật tự các tính chất biểu hiện sự vận động và phát triển của chủ nghĩa duy vật theo đúng trình tự phát triển của tư duy triết học", "options": ["tầm thường – chất phác – biện chứng", "siêu hình – tầm thường – biện chứng", "chất phác – siêu hình – biện chứng", "biện chứng – siêu hình – chất phác"], "answer": 2, "explain": "Trong giáo trình, khi trình bày về Chủ nghĩa Duy vật đã nêu rõ trình tự phát triển của nó qua 3 hình thức cơ bản:\n- Chủ nghĩa duy vật chất phác: \"là kết quả nhận thức của các nhà triết học duy vật thời cổ đại\".\n- Chủ nghĩa duy vật siêu hình: \"là hình thức cơ bản thứ hai trong lịch sử của chủ nghĩa duy vật, thể hiện khá rõ ở các nhà triết học thế kỷ XV đến thế kỷ XVIII\".\n- Chủ nghĩa duy vật biện chứng: \"là hình thức cơ bản thứ ba của chủ nghĩa duy vật, do C. Mác và Ph. Ăngghen xây dựng vào những năm 40 của thế kỷ XIX\"."}, {"id": 6, "part": 1, "label": "Câu 6 (LMS)", "q": "Những phát minh lớn của khoa học tự nhiên cuối thế kỷ XIX đầu thế kỷ XX đã chỉ rõ tính hạn chế và sự bất lực của phương pháp tư duy", "options": ["lý luận", "siêu hình", "biện chứng", "trừu tượng"], "answer": 1, "explain": "Trong giáo trình có ghi rõ: \"Những phát minh lớn của khoa học tự nhiên làm bộc lộ rõ tính hạn chế và sự bất lực của phương pháp tư duy siêu hình trong việc nhận thức thế giới\"."}, {"id": 7, "part": 1, "label": "Câu 7 (LMS)", "q": "Với ba phát minh định luật bảo toàn và chuyển hóa năng lượng, thuyết tế bào và thuyết tiến hóa, khoa học đã vạch ra cơ sở lý luận nào cho triết học?", "options": ["Các hình thức vận động khác nhau trong tính thống nhất vật chất của thế giới.", "Các hình thức vận động khác nhau trong tính tồn tại của thế giới vật chất.", "Các hình thức vận động khác nhau trong tính thống nhất tinh thần của thế giới.", "Các hình thức vận động khác nhau trong tính hiện hữu của giới tự nhiên."], "answer": 0, "explain": "Trong giáo trình có nêu rõ ý nghĩa của ba phát minh này như sau: \"Với những phát minh đó, khoa học đã vạch ra mối liên hệ thống nhất giữa những dạng tồn tại khác nhau, các hình thức vận động khác nhau trong tính thống nhất vật chất của thế giới, vạch ra tính biện chứng của sự vận động và phát triển của nó\". Cụ thể, ba phát minh lớn của khoa học tự nhiên thế kỷ XIX gồm:\n- Định luật bảo toàn và chuyển hóa năng lượng → Chứng minh vật chất không tự sinh ra, không tự mất đi, chỉ chuyển hóa từ dạng này sang dạng khác, khẳng định tính bất sinh – bất diệt và thống nhất của vật chất.\n- Thuyết tế bào → Khẳng định mọi cơ thể sống đều cấu tạo từ tế bào, chứng minh tính thống nhất về nguồn gốc, cấu trúc và phát triển trong giới sinh vật.\n- Thuyết tiến hóa (Darwin) → Cho thấy sự phát triển liên tục của sinh giới, phủ nhận quan điểm cố định, siêu hình. Thế giới không do ai sinh ra, mà là quá trình tiến hóa lâu dài và phức tạp của tự nhiên."}, {"id": 8, "part": 1, "label": "Câu 8 (LMS)", "q": "Mác và Ăngghen đã vận dụng và mở rộng quan điểm duy vật biện chứng vào nghiên cứu lịch sử xã hội để sáng tạo ra", "options": ["chủ nghĩa hiện thực phê phán.", "chủ nghĩa duy vật lịch sử.", "chủ nghĩa cộng sản khoa học.", "chủ nghĩa vô thần khoa học."], "answer": 1, "explain": "Trong giáo trình có một tiêu đề mục khẳng định rõ điều này: \"C. Mác và Ph. Ăngghen đã vận dụng và mở rộng quan điểm duy vật biện chứng vào nghiên cứu lịch sử xã hội, sáng tạo ra chủ nghĩa duy vật lịch sử - nội dung chủ yếu của bước ngoặt cách mạng trong triết học\".\nSau đó, nội dung cũng nêu: \"Sáng tạo ra chủ nghĩa duy vật lịch sử là một cuộc cách mạng thực sự trong triết học về xã hội - nội dung chủ yếu của bước ngoặt cách mạng mà C. Mác và Ph. Ăngghen đã thực hiện trong triết học\"."}, {"id": 9, "part": 1, "label": "Câu 9 (LMS)", "q": "Khi xem xét về nguồn gốc xã hội và lập trường giai cấp, thì chủ nghĩa duy vật thường gắn với lợi ích của", "options": ["tầng lớp quý tộc, tiểu tư sản và tăng lữ.", "tầng lớp vua chúa, địa chủ và quan lại.", "giai cấp địa chủ, quý tộc và quan lại.", "giai cấp và lực lượng tiến bộ trong lịch sử."], "answer": 3, "explain": "Trong giáo trình có nêu, chủ nghĩa duy vật biện chứng là một công cụ hữu hiệu giúp những lực lượng tiến bộ trong xã hội cải tạo hiện thực. Đồng thời, giáo trình cũng khẳng định triết học Mác - Lênin là thế giới quan và phương pháp luận của nhân dân lao động, cách mạng và các lực lượng xã hội tiến bộ. Ngược lại, chủ nghĩa duy tâm thường được giai cấp thống trị sử dụng làm nền tảng lý luận cho quan điểm của mình."}, {"id": 10, "part": 1, "label": "Câu 10 (LMS)", "q": "Theo quan điểm của Ăngghen, vấn đề cơ bản lớn của mọi triết học, đặc biệt là triết học hiện đại, là mối quan hệ giữa", "options": ["thế giới với ý thức.", "tư duy với tồn tại.", "ý thức với tồn tại.", "tồn tại với tư duy."], "answer": 1, "explain": "Trong giáo trình có trích dẫn nguyên văn quan điểm của Ph. Ăngghen: \"Vấn đề cơ bản lớn của mọi triết học, đặc biệt là của triết học hiện đại, là vấn đề quan hệ giữa tư duy với tồn tại”."}, {"id": 11, "part": 1, "label": "Câu 11 (LMS)", "q": "Triết học ra đời vào khoảng từ thế kỷ VIII đến thế kỷ VI trước Công nguyên và phát triển mạnh mẽ ở", "options": ["Nga, Trung Quốc, Hy Lạp, Pháp.", "Đức, Trung Quốc, Hy Lạp, Ấn Độ.", "Đức, Nga, Hy Lạp, Pháp, Anh.", "Trung Quốc, Ấn Độ, Hy Lạp."], "answer": 3, "explain": "Trong giáo trình có nêu: \"Là một loại hình nhận thức đặc thù của con người, triết học ra đời ở cả phương Đông và phương Tây gần như cùng một thời gian (khoảng từ thế kỷ VIII đến thế kỷ VI trước Công nguyên) tại các trung tâm văn minh lớn của nhân loại thời cổ đại\".\nSau đó, giáo trình đã làm rõ các trung tâm văn minh này khi đi vào khái niệm triết học ở từng khu vực:\n- \"Ở Trung Quốc, chữ triết (哲) đã có từ rất sớm...\".\n- \"Ở Ấn Độ, thuật ngữ Dar'sana (triết học) nghĩa gốc là chiêm ngưỡng...\".\n- \"Ở phương Tây, thuật ngữ “triết học... xuất hiện ở Hy Lạp cổ đại...\"."}, {"id": 12, "part": 1, "label": "Câu 12 (LMS)", "q": "Mác và Ăngghen đã thực hiện bước chuyển lập trường từ lập trường dân chủ cách mạng và nhân đạo chủ nghĩa sang lập trường của", "options": ["giai cấp tư sản và nhân đạo cộng sản.", "giai cấp công nhân và nhân đạo cộng sản.", "liên minh công nhân, nông dân và trí thức.", "chuyên chính vô sản và chủ nghĩa cộng sản."], "answer": 1, "explain": "Trong giáo trình, khi phân tích về nhân tố chủ quan trong sự hình thành triết học Mác, có đoạn viết: “Thông qua lao động khoa học nghiêm túc, công phu và hoạt động thực tiễn tích cực không mệt mỏi, C. Mác và Ph. Ăngghen đã thực hiện một bước chuyển lập trường từ dân chủ cách mạng và nhân đạo chủ nghĩa sang lập trường giai cấp công nhân và nhân đạo cộng sản.”"}, {"id": 13, "part": 1, "label": "Câu 13 (LMS)", "q": "Mục đích cuối cùng thể hiện trong các học thuyết của Mác và Ăngghen là nhằm giải phóng", "options": ["giai cấp dân nông, người lao động và trí thức.", "giai cấp công nhân, con người và nhân loại.", "giai cấp công nhân, nông dân và người lao động.", "liên minh công – nông và lao động trí óc."], "answer": 1, "explain": "Trong giáo trình, mục tiêu giải phóng được trình bày một cách toàn diện, đi từ giải phóng giai cấp cụ thể đến giải phóng con người và toàn thể nhân loại.\nVề giải phóng giai cấp và con người: \"Triết học Mác mang trong mình tính nhân đạo cộng sản. Đó chính là lý luận khoa học xuất phát từ con người, vì mục tiêu giải phóng con người, trước hết là giải phóng giai cấp công nhân, nhân dân lao động khỏi mọi sự áp bức, bóc lột, phát triển tự do, toàn diện con người.\"\nVề mục tiêu cuối cùng là giải phóng nhân loại: Khi nói về mục tiêu nghiên cứu của C. Mác và Ph. Ăngghen, giáo trình nêu rõ là nhằm \"giải đáp vấn đề giải phóng con người, giải phóng giai cấp, giải phóng nhân loại.\". Về sau, giáo trình khẳng định lại: \"việc giải phóng những con người cụ thể là để đi đến giải phóng giai cấp, giải phóng dân tộc và tiến tới giải phóng toàn thể nhân loại.\""}, {"id": 14, "part": 1, "label": "Câu 14 (LMS)", "q": "Thuật ngữ triết học: “Gnosticism” có nghĩa là", "options": ["đề cao nhận thức của con người về yếu tố bẩm sinh.", "nghi ngờ khả năng nhận thức của con người.", "khẳng định khả năng nhận thức của con người.", "phủ định khả năng nhận thức của con người."], "answer": 2, "explain": "Trong giáo trình có định nghĩa: \"Học thuyết triết học khẳng định khả năng nhận thức của con người được gọi là Thuyết khả tri (Gnosticism, Thuyết có thể biết)\". Ngoài ra:\n- “Gnosticism” (từ “gnosis” trong tiếng Hy Lạp, nghĩa là “tri thức” hay “hiểu biết trực giác”) là một trào lưu triết học – tôn giáo xuất hiện từ những thế kỷ đầu Công nguyên, đặc biệt trong bối cảnh kết hợp giữa triết học Hy Lạp và niềm tin tôn giáo phương Đông.\n- “Gnosticism” hay Thuyết Khả Tri khẳng định về nguyên tắc con người có thể hiểu được bản chất của sự vật.\n- Không nên nhầm “Gnosticism” với “Agnosticism” – là thuyết hoài nghi nhận thức, thường được dịch là thuyết bất khả tri, phù hợp với phương án B."}, {"id": 15, "part": 1, "label": "Câu 15 (LMS)", "q": "Thuật ngữ “Triết học” – φιλοσοφία (philosophía trong tiếng Hy Lạp) có nghĩa là", "options": ["yêu mến sự thông thái", "chiêm ngưỡng khoa học", "sự truy tìm chân lý", "khát khao tri thức"], "answer": 0, "explain": "Trong giáo trình có giải thích: \"Ở phương Tây, thuật ngữ “triết học như đang được sử dụng phổ biến hiện nay, cũng như trong tất cả các hệ thống nhà trường, chính là φιλοσοφία (tiếng Hy Lạp... Triết học, philosophia, xuất hiện ở Hy Lạp cổ đại, với nghĩa là yêu mến sự thông thái\"."}, {"id": 16, "part": 1, "label": "Câu 16 (LMS)", "q": "Khi triết gia Berkeley khẳng định: mọi sự vật, hiện tượng chỉ là phức hợp những cảm giác của cá nhân con người, là ông đã biểu hiện lập trường của", "options": ["chủ nghĩa duy tâm khách quan.", "chủ nghĩa duy vật biện chứng.", "chủ nghĩa duy tâm chủ quan.", "chủ nghĩa duy vật chất phác."], "answer": 2, "explain": "Trong giáo trình có định nghĩa: \"Chủ nghĩa duy tâm chủ quan thừa nhận tính thứ nhất của ý thức con người. Trong khi phủ nhận sự tồn tại khách quan của hiện thực, chủ nghĩa duy tâm chủ quan khẳng định mọi sự vật, hiện tượng chỉ là phức hợp của những cảm giác\". Giáo trình cũng nêu rõ G. Berkeley là một trong những đại biểu của chủ nghĩa duy tâm chủ quan."}, {"id": 17, "part": 1, "label": "Câu 17 (LMS)", "q": "Vào những năm 40 của thế kỷ XIX, một trong những nhân tố chính trị – xã hội quan trọng cho sự ra đời của triết học Mác là sự xuất hiện của:", "options": ["giai cấp vô sản trên vũ đài lịch sử với tính cách một lực lượng chính trị – xã hội độc lập.", "chủ nghĩa tư bản tự do cạnh tranh chuyển sang chủ nghĩa tư bản độc quyền nhà nước.", "quá trình giáo dục tinh thần cách mạng và nhân đạo của người cha truyền lại cho Mác.", "các thợ dệt ở Châu Âu đình công và phong trào Hiến chương Anh giành thắng lợi."], "answer": 0, "explain": "Trong giáo trình có một tiêu đề mục khẳng định rõ điều này: \"Sự xuất hiện của giai cấp vô sản trên vũ đài lịch sử với tư cách một lực lượng chính trị - xã hội độc lập là nhân tố chính trị - xã hội quan trọng cho sự ra đời triết học Mác\"."}, {"id": 18, "part": 1, "label": "Câu 18 (LMS)", "q": "Trong triết học hiện đại, đặc biệt là triết học Mácxít, có hai phương pháp tư duy chung nhất đối lập nhau, đó là:", "options": ["chứng minh và so sánh", "phân tích và tổng hợp", "biện chứng và siêu hình", "diễn dịch và quy nạp"], "answer": 2, "explain": "Trong giáo trình có ghi rõ: \"Trong triết học hiện đại, đặc biệt triết học mácxít, chúng được dùng, trước hết để chỉ hai phương pháp tư duy chung nhất đối lập nhau đó là phương pháp biện chứng và phương pháp siêu hình\"."}, {"id": 19, "part": 1, "label": "Câu 19 (LMS)", "q": "Giữa những năm 40 của thế kỷ XIX, triết học Mác ra đời trong điều kiện phương thức sản xuất tư bản chủ nghĩa đã trở thành", "options": ["phương thức sản xuất mầm mống.", "phương thức sản xuất tàn dư.", "phương thức sản xuất thống trị.", "phương thức sản xuất chủ yếu."], "answer": 2, "explain": "Giáo trình mô tả bối cảnh kinh tế - xã hội vào những năm 40 của thế kỷ XIX như sau: \"Sự phát triển rất mạnh mẽ của lực lượng sản xuất do tác động của cuộc cách mạng công nghiệp làm cho phương thức sản xuất tư bản chủ nghĩa được củng cố vững chắc là đặc điểm nổi bật trong đời sống kinh tế - xã hội ở những nước chủ yếu của châu Âu.\". Khi một phương thức sản xuất đã được \"củng cố vững chắc\" và giai cấp tư sản tương ứng đã \"trở thành giai cấp thống trị xã hội\", thì phương thức sản xuất đó được xác định là phương thức sản xuất thống trị."}, {"id": 20, "part": 1, "label": "Câu 20 (LMS)", "q": "Khi Hegel khẳng định: “Ý niệm tuyệt đối có trước, thế giới tự nhiên có sau”, ông đã thể hiện lập trường của", "options": ["phép biện chứng duy tâm", "phép biện chứng duy vật", "chủ nghĩa duy tâm chủ quan", "chủ nghĩa duy tâm khách quan"], "answer": 3, "explain": "Trong giáo trình có nêu rõ:\n- \"Chủ nghĩa duy tâm khách quan cũng thừa nhận tính thứ nhất của ý thức nhưng coi đó là thứ tinh thần khách quan có trước và tồn tại độc lập với con người. Thực thể tinh thần khách quan này thường được gọi bằng những cái tên khác nhau như ý niệm, tinh thần tuyệt đối, lý tính thế giới, v.v..\"\n- \"Chủ nghĩa duy tâm khách quan với những đại biểu tiêu biểu như Plato, Hegel đã tuyệt đối hóa vai trò của lý tính, khẳng định thế giới “ý niệm”, hay “ý niệm tuyệt đối là bản thể, sinh ra toàn bộ thế giới hiện thực.\"\nKhẳng định \"ý niệm tuyệt đối có trước\" của Hegel chính là biểu hiện cốt lõi của lập trường chủ nghĩa duy tâm khách quan."}, {"id": 21, "part": 1, "label": "Câu 21 (LMS)", "q": "Triết học Mác – Lênin xác định đặc trưng của tri thức triết học là có tính", "options": ["hệ thống, toàn diện và phổ biến", "hệ thống, lý luận và sâu sắc", "hệ thống, toàn diện và chung nhất", "hệ thống, lý luận và chung nhất"], "answer": 3, "explain": "Trong giáo trình có định nghĩa: \"Với sự ra đời của triết học Mác - Lênin, triết học là hệ thống quan điểm lý luận chung nhất về thế giới và vị trí con người trong thế giới đó, là khoa học về những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy\"."}, {"id": 22, "part": 1, "label": "Câu 22 (LMS)", "q": "Một trong những điều kiện lịch sử – xã hội quan trọng dẫn đến sự ra đời triết học Mác là thực tiễn đấu tranh của", "options": ["giai cấp vô sản với giai cấp tư sản", "liên minh công – nông với giai cấp tư sản", "giai cấp nông dân với giai cấp địa chủ", "tầng lớp trí thức với giai cấp tư sản"], "answer": 0, "explain": "Trong giáo trình, phần nói về điều kiện lịch sử ra đời triết học Mác có nêu: \"Sự xuất hiện triết học Mác là một cuộc cách mạng vĩ đại trong lịch sử triết học. Đó là kết quả tất yếu của sự phát triển lịch sử tư tưởng triết học và khoa học của nhân loại, trong sự phụ thuộc vào những điều kiện kinh tế - xã hội, mà trực tiếp là thực tiễn đấu tranh giai cấp của giai cấp vô sản với giai cấp tư sản\"."}, {"id": 23, "part": 1, "label": "Câu 23 (LMS)", "q": "Theo triết học Mác – Lênin, phép biện chứng là học thuyết về", "options": ["những quan niệm về thế giới, vị trí của con người trong thế giới", "những vấn đề chung nhất của giới tự nhiên và của tư duy con người", "sự thống nhất biện chứng giữa hoạt động lý luận và hoạt động thực tiễn", "mối liên hệ phổ biến và về sự phát triển dưới hình thức hoàn bị nhất"], "answer": 3, "explain": "Trong giáo trình có nêu: \"C. Mác và Ph. Ăngghen đã gạt bỏ tính thần bí, tư biện của triết học cổ điển Đức, kế thừa những hạt nhân hợp lý trong phép biện chứng duy tâm để xây dựng phép biện chứng duy vật với tư cách là học thuyết về mối liên hệ phổ biến và về sự phát triển dưới hình thức hoàn bị nhất\"."}, {"id": 24, "part": 1, "label": "Câu 24 (LMS)", "q": "Thuật ngữ “thế giới quan” trong triết học Mác – Lênin được hiểu là", "options": ["tri thức, niềm tin, lý tưởng, quan điểm và ý chí", "thế giới cảm tính, thế giới tinh thần và thế giới lý tính", "thế giới vật chất, thực tiễn xã hội và thế giới ý thức", "hệ thống quan điểm của con người về thế giới"], "answer": 3, "explain": "Trong giáo trình có định nghĩa ngắn gọn về thuật ngữ này như sau: \"Khái niệm thế giới quan, hiểu một cách ngắn gọn, là hệ thống quan điểm của con người về thế giới\". Sau đó, giáo trình đưa ra một định nghĩa đầy đủ hơn: \"Thế giới quan là khái niệm triết học chỉ hệ thống các tri thức, quan điểm, tình cảm, niềm tin, lý tưởng xác định về thế giới và về vị trí của con người (bao hàm cả cá nhân, xã hội và nhân loại) trong thế giới đó\".\n[Lưu ý hiệu đính: tài liệu gốc ghi nhầm \"Phương án B\", đáp án đúng thực tế là phương án D.]"}, {"id": 25, "part": 1, "label": "Câu 25 (LMS)", "q": "Vào những năm 40 của thế kỷ XIX, giai cấp đã phát triển mạnh mẽ cùng với sự phát triển của phương thức sản xuất tư bản chủ nghĩa là", "options": ["giai cấp công nhân và giai cấp nông dân.", "giai cấp nông dân và đội ngũ trí thức.", "giai cấp tư sản và giai cấp tiểu tư sản.", "giai cấp vô sản và giai cấp tư sản."], "answer": 3, "explain": "Trong giáo trình có nêu: \"Giai cấp vô sản và giai cấp tư sản ra đời, lớn lên cùng với sự hình thành và phát triển của phương thức sản xuất tư bản chủ nghĩa trong lòng chế độ phong kiến\"."}, {"id": 26, "part": 1, "label": "Câu 26 (LMS)", "q": "Từ năm 1841 đến năm 1844, tư tưởng triết học của Mác đã quá độ từ chủ nghĩa duy tâm và dân chủ cách mạng sang", "options": ["chủ nghĩa tự do và chủ nghĩa nhân đạo.", "chủ nghĩa duy vật và chủ nghĩa cộng sản.", "chủ nghĩa tông phái và quan điểm vô thần.", "chủ nghĩa thực dụng và tư tưởng tiến bộ."], "answer": 1, "explain": "Trong giáo trình, có một tiêu đề mục ghi rất rõ về giai đoạn này: \"Thời kỳ hình thành tư tưởng triết học với bước quá độ từ chủ nghĩa duy tâm và dân chủ cách mạng sang chủ nghĩa duy vật và chủ nghĩa cộng sản (1841 – 1844)\"."}, {"id": 27, "part": 1, "label": "Câu 27 (LMS)", "q": "Theo triết học Mác – Lênin, nguồn gốc xã hội của chủ nghĩa duy tâm là do:", "options": ["tách rời lao động trí óc với lao động chân tay và đề cao lao động trí óc.", "đấu tranh giai cấp nổ ra mạnh mẽ giữa các giai cấp không đối kháng.", "bảo vệ địa vị thống trị của các tầng lớp quý tộc, các nhà khoa học.", "phân công lao động xã hội, chuyên ngành và chuyên môn hóa sản xuất."], "answer": 0, "explain": "Trong giáo trình có giải thích về nguồn gốc xã hội của chủ nghĩa duy tâm như sau: \"Sự tách rời lao động trí óc với lao động chân tay và địa vị thống trị của lao động trí óc đối với lao động chân tay trong các xã hội trước đây đã tạo ra quan niệm về vai trò quyết định của nhân tố tinh thần\"."}, {"id": 28, "part": 1, "label": "Câu 28 (LMS)", "q": "Dựa vào điều kiện kinh tế – xã hội, nguồn gốc lý luận và tiền đề khoa học tự nhiên, có thể khẳng định triết học Mác ra đời là", "options": ["đỉnh cao của tư duy.", "mốc vạch thời đại.", "thiên tài của Mác.", "tất yếu lịch sử."], "answer": 3, "explain": "Trong giáo trình, sau khi phân tích các điều kiện kinh tế - xã hội, nguồn gốc lý luận và tiền đề khoa học tự nhiên, đã kết luận: \"Như vậy, triết học Mác cũng như toàn bộ chủ nghĩa Mác ra đời như một tất yếu lịch sử, không những vì đời sống và thực tiễn, nhất là thực tiễn cách mạng của giai cấp công nhân đòi hỏi phải có lý luận mới soi đường, mà còn vì những tiền đề cho sự ra đời lý luận mới đã được nhân loại tạo ra\"."}, {"id": 29, "part": 1, "label": "Câu 29 (LMS)", "q": "Triết học Mác – Lênin xác định đối tượng nghiên cứu chung của triết học là:", "options": ["môi trường", "thế giới", "con người", "xã hội"], "answer": 1, "explain": "Trong giáo trình, khi đưa ra các nội dung chủ yếu của định nghĩa triết học, đã xác định rõ:\n- \"Khách thể khám phá của triết học là thế giới (gồm cả thế giới bên trong và bên ngoài con người) trong hệ thống chỉnh thể toàn vẹn vốn có của nó.\"\n- \"Triết học giải thích tất cả mọi sự vật, hiện tượng, quá trình và quan hệ của thế giới, với mục đích tìm ra những quy luật phổ biến nhất chi phối, quy định và quyết định sự vận động của thế giới, của con người và của tư duy.\""}, {"id": 30, "part": 1, "label": "Câu 30 (LMS)", "q": "Nguồn gốc lý luận trực tiếp của triết học Mác là kế thừa thế giới quan duy vật, vô thần của Feuerbach và nội dung hợp lý trong", "options": ["phép biện chứng của Feuerbach.", "phép siêu hình của Feuerbach.", "phép siêu hình của Hegel.", "phép biện chứng của Hegel."], "answer": 3, "explain": "Trong giáo trình có nêu rõ: \"Triết học cổ điển Đức, đặc biệt những “hạt nhân hợp lý trong triết học của hai nhà triết học tiêu biểu là Hegel và Feuerbach, là nguồn gốc lý luận trực tiếp của triết học Mác\". Giáo trình cũng giải thích thêm: \"C. Mác và Ph. Ăngghen đã từng là những người theo học triết học Hegel. Sau này, cả khi đã từ bỏ chủ nghĩa duy tâm của triết học Hegel, các ông vẫn đánh giá cao tư tưởng biện chứng của nó. Chính cái “hạt nhân hợp lý đó đã được C. Mác kế thừa bằng cách cải tạo, lột bỏ cái vỏ thần bí để xây dựng nên lý luận mới của phép biện chứng - phép biện chứng duy vật\"."}, {"id": 31, "part": 2, "label": "Phần II – Câu 7 gốc", "q": "Chủ nghĩa duy vật và chủ nghĩa duy tâm đối diện nhau về phương diện nào?", "options": ["Thế giới quan", "Nhận thức luận", "Phương pháp luận", "Nhân sinh quan"], "answer": 0, "explain": "“Việc giải quyết mặt thứ nhất của vấn đề cơ bản của triết học đã chia các nhà triết học thành hai trường phái lớn... Những người cho rằng vật chất là cái có trước và quyết định ý thức thì thuộc về thế giới quan duy vật, còn người cho rằng ý thức là cái có trước thì thuộc về thế giới quan duy tâm.”\nVấn đề cơ bản của triết học gồm hai mặt:\n- Mặt thứ nhất là bản thể luận. (Trả lời cho câu hỏi: Giữa ý thức và vật chất thì cái nào có trước, cái nào có sau, cái nào quyết định cái nào?)\n- Mặt thứ hai là nhận thức luận. (Trả lời cho câu hỏi: Con người có khả năng nhận thức được thế giới hay không?)\nTrong lịch sử triết học, phương pháp luận được biểu hiện chủ yếu qua hai khuynh hướng đối lập: phương pháp luận siêu hình và phương pháp luận biện chứng."}, {"id": 32, "part": 2, "label": "Phần II – Câu 10 gốc", "q": "Tục ngữ Việt Nam có câu: “Trời còn có khi nắng, khi mưa; ngày còn có khi sớm khi trưa hỡi người”. Câu tục ngữ trên thể hiện quan điểm:", "options": ["duy tâm", "biện chứng", "siêu hình", "duy lý"], "answer": 1, "explain": "Theo giáo trình, phép biện chứng là phương pháp tư duy:\n- Thấy được sự vận động, biến đổi không ngừng của sự vật hiện tượng;\n- Thấy được mối liên hệ ràng buộc, chuyển hóa lẫn nhau giữa các mặt đối lập (như trong câu tục ngữ có hai hình ảnh là: nắng – mưa, sớm – trưa);\n- Nhìn nhận thế giới một cách toàn diện, linh hoạt, không cứng nhắc.\nCâu tục ngữ phản ánh đúng tinh thần ấy: thế giới không cố định, mà luôn biến đổi, có lúc trái ngược nhau nhưng lại bổ sung, chuyển hóa lẫn nhau."}, {"id": 33, "part": 2, "label": "Phần II – Câu 1 gốc", "q": "Nguồn gốc nhận thức cơ bản cho sự ra đời của triết học là:", "options": ["sự phát triển của tư duy trực quan cảm tính và kinh nghiệm lao động sản xuất.", "sự phát triển của tư duy trừu tượng và năng lực khái quát trong quá trình nhận thức.", "sự phân hóa xã hội thành giai cấp thống trị và giai cấp bị trị.", "sự phát triển mạnh mẽ của các bộ môn khoa học tự nhiên thực nghiệm."], "answer": 1, "explain": "Nguyên văn Phần II – Câu 1 (3 phương án nhiễu được bổ sung để hoàn thiện trắc nghiệm A/B/C/D): \"Nguồn gốc nhận thức cơ bản cho sự ra đời của triết học là sự phát triển của tư duy trừu tượng và năng lực khái quát trong quá trình nhận thức.\""}, {"id": 34, "part": 2, "label": "Phần II – Câu 2 gốc", "q": "Với vai trò là tri thức tổng hợp, triết học ở thời kỳ cổ đại đã:", "options": ["chỉ tập trung giải quyết các vấn đề thần học và niềm tin tôn giáo.", "tách rời khỏi các ngành khoa học tự nhiên để chỉ nghiên cứu tư duy con người.", "giải quyết tất cả các vấn đề lý luận chung về tự nhiên, xã hội và tư duy.", "chỉ giải quyết các vấn đề thực tiễn về tổ chức nhà nước và pháp luật."], "answer": 2, "explain": "Nguyên văn Phần II – Câu 2 (3 phương án nhiễu được bổ sung để hoàn thiện trắc nghiệm A/B/C/D): \"Với vai trò là tri thức tổng hợp, triết học ở thời kỳ cổ đại đã giải quyết tất cả các vấn đề lý luận chung về tự nhiên, xã hội và tư duy.\""}, {"id": 35, "part": 2, "label": "Phần II – Câu 3 gốc", "q": "Sự đối lập giữa Chủ nghĩa Duy vật và Chủ nghĩa Duy tâm được thể hiện rõ nhất khi giải quyết:", "options": ["mặt thứ nhất của vấn đề cơ bản của triết học.", "mặt thứ hai của vấn đề cơ bản của triết học.", "phương pháp tư duy biện chứng và siêu hình.", "khả năng nhận thức thế giới của con người."], "answer": 0, "explain": "Nguyên văn Phần II – Câu 3 (3 phương án nhiễu được bổ sung để hoàn thiện trắc nghiệm A/B/C/D): \"Sự đối lập giữa Chủ nghĩa Duy vật và Chủ nghĩa Duy tâm được thể hiện rõ nhất khi giải quyết mặt thứ nhất của vấn đề cơ bản của triết học.\""}, {"id": 36, "part": 2, "label": "Phần II – Câu 4 gốc", "q": "Trường phái triết học khẳng định tính thứ nhất của ý thức con người, phủ nhận sự tồn tại khách quan của hiện thực, khẳng định mọi sự vật, hiện tượng chỉ là phức hợp của những cảm giác là:", "options": ["chủ nghĩa duy tâm khách quan.", "chủ nghĩa duy vật chất phác.", "chủ nghĩa duy vật siêu hình.", "chủ nghĩa duy tâm chủ quan."], "answer": 3, "explain": "Nguyên văn Phần II – Câu 4 (đã sửa lỗi đánh máy \"Trường phát\" → \"Trường phái\", 3 phương án nhiễu được bổ sung): \"Trường phái triết học khẳng định tính thứ nhất của ý thức con người, phủ nhận sự tồn tại khách quan của hiện thực, khẳng định mọi sự vật, hiện tượng chỉ là phức hợp của những cảm giác là chủ nghĩa duy tâm chủ quan.\""}, {"id": 37, "part": 2, "label": "Phần II – Câu 5 gốc", "q": "Triết học mang tính giai cấp, điều đó có nghĩa là:", "options": ["mọi học thuyết triết học đều đứng trên giai cấp và trung lập về lợi ích.", "triết học phục vụ cho lợi ích của những giai cấp, những lực lượng xã hội nhất định.", "triết học chỉ do giai cấp thống trị sáng tạo ra để duy trì trật tự xã hội.", "triết học chỉ ra đời khi xã hội đã chấm dứt hoàn toàn đấu tranh giai cấp."], "answer": 1, "explain": "Nguyên văn Phần II – Câu 5 (3 phương án nhiễu được bổ sung): \"Triết học mang tính giai cấp, điều đó có nghĩa là triết học phục vụ cho lợi ích của những giai cấp, những lực lượng xã hội nhất định.\""}, {"id": 38, "part": 2, "label": "Phần II – Câu 6 gốc", "q": "Triết học Mác-Lênin xác định đối tượng nghiên cứu cụ thể của triết học là:", "options": ["các quy luật riêng lẻ của từng bộ môn khoa học tự nhiên và kỹ thuật.", "các hiện tượng siêu nhiên, tín điều tôn giáo và thế giới tinh thần tách biệt thực tại.", "các quan hệ phổ biến, các quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy.", "các quy luật vận động kinh tế và quan hệ sản xuất trong chế độ tư bản chủ nghĩa."], "answer": 2, "explain": "Nguyên văn Phần II – Câu 6 (3 phương án nhiễu được bổ sung): \"Triết học Mác-Lênin xác định đối tượng nghiên cứu cụ thể của triết học là các quan hệ phổ biến, các quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy.\""}, {"id": 39, "part": 2, "label": "Phần II – Câu 8 gốc", "q": "Thuật ngữ thế giới quan trong triết học Mác – Lênin được hiểu là:", "options": ["hệ thống các phương pháp tư duy trừu tượng của con người.", "hệ thống các quy luật đặc thù của giới tự nhiên và kỹ thuật.", "tổng hợp các tín điều tôn giáo và huyền thoại thời cổ đại.", "hệ thống quan điểm của con người về thế giới."], "answer": 3, "explain": "Nguyên văn Phần II – Câu 8 (3 phương án nhiễu được bổ sung): \"Thuật ngữ thế giới quan trong triết học Mác – Lênin được hiểu là hệ thống quan điểm của con người về thế giới.\""}, {"id": 40, "part": 2, "label": "Phần II – Câu 9 gốc", "q": "Đặc trưng của tri thức triết học có tính:", "options": ["cảm tính, cụ thể, riêng lẻ.", "hệ thống, lý luận, chung nhất.", "thực nghiệm, kinh nghiệm, cục bộ.", "trực giác, mặc khải, thần bí."], "answer": 1, "explain": "Nguyên văn Phần II – Câu 9 (3 phương án nhiễu được bổ sung): \"Đặc trưng của tri thức triết học có tính hệ thống, lý luận, chung nhất.\""}];
+const STORAGE_BEST = "triet_mln_chuong1_best";
+const STORAGE_CUSTOM = "triet_mln_chuong1_custom";
+const LETTERS = ['A','B','C','D'];
+
+let state = {
+  source: DEFAULT_QUESTIONS,
+  isCustom: false,
+  deck: [],
+  idx: 0,
+  answers: {},   // deckPos -> chosen option display index
+  flags: new Set(),
+  submitted: false,
+  mode: 'practice',
+  part: 'all',
+  shuffleQ: false,
+  shuffleOpt: false,
+  seconds: 0,
+  paused: false,
+  timerId: null
+};
+
+const $ = id => document.getElementById(id);
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tid);
+  showToast._tid = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function copyText(txt, label) {
+  if (!txt) return showToast('Chưa có nội dung để copy');
+  navigator.clipboard.writeText(txt).then(() => showToast('Đã copy ' + label))
+    .catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Đã copy ' + label);
+    });
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+function startTimer(reset = true) {
+  if (reset) state.seconds = 0;
+  clearInterval(state.timerId);
+  $('timerDisplay').textContent = formatTime(state.seconds);
+  state.timerId = setInterval(() => {
+    if (!state.paused && !state.submitted) {
+      state.seconds++;
+      $('timerDisplay').textContent = formatTime(state.seconds);
+    }
+  }, 1000);
+}
+
+function buildDeck(subsetOverride = null) {
+  let items = subsetOverride ? subsetOverride : state.source.filter(q => {
+    if (state.isCustom || state.part === 'all') return true;
+    return String(q.part) === state.part;
+  });
+  if (state.shuffleQ && !subsetOverride) items = shuffleArr(items);
+  state.deck = items.map(q => {
+    let idxs = [0, 1, 2, 3];
+    if (state.shuffleOpt) idxs = shuffleArr(idxs);
+    return {
+      orig: q,
+      options: idxs.map(i => q.options[i]),
+      correctIdx: idxs.indexOf(q.answer)
+    };
+  });
+  state.idx = 0;
+  state.answers = {};
+  state.flags = new Set();
+  state.submitted = false;
+  state.paused = false;
+  $('btnPause').textContent = '⏸';
+  $('resultView').classList.add('hidden');
+  $('quizActiveView').classList.remove('hidden');
+  startTimer(true);
+  render();
+}
+
+function updateBestBadge() {
+  try {
+    const raw = localStorage.getItem(STORAGE_BEST);
+    if (!raw) { $('bestBadge').textContent = ''; return; }
+    const b = JSON.parse(raw);
+    $('bestBadge').textContent = `Điểm cao nhất: ${b.score10}/10 (${b.correct}/${b.total} câu)`;
+  } catch (e) { $('bestBadge').textContent = ''; }
+}
+
+function render() {
+  const total = state.deck.length;
+  if (!total) {
+    $('qText').textContent = 'Không có câu hỏi nào trong bộ lọc hiện tại.';
+    $('optionsWrap').innerHTML = '';
+    $('navGrid').innerHTML = '';
+    return;
+  }
+  const item = state.deck[state.idx];
+  const answeredCount = Object.keys(state.answers).length;
+  $('progressText').textContent = `Đã trả lời: ${answeredCount}/${total}${state.isCustom ? ' (Đề tự tạo)' : ''}`;
+  $('progressFill').style.width = `${Math.round(answeredCount / total * 100)}%`;
+  $('sidebarCount').textContent = `${state.idx + 1}/${total}`;
+
+  $('qNum').textContent = `Câu ${state.idx + 1}`;
+  $('qPartLabel').textContent = state.isCustom ? 'Tự tạo' : item.orig.label;
+  $('qText').textContent = item.orig.q;
+
+  const isFlagged = state.flags.has(state.idx);
+  $('btnFlag').classList.toggle('flagged', isFlagged);
+  $('btnFlag').textContent = isFlagged ? '★ Đã đánh dấu' : '☆ Đánh dấu';
+
+  const chosen = state.answers[state.idx];
+  const reveal = (state.mode === 'practice' && chosen !== undefined) || state.submitted;
+
+  const wrap = $('optionsWrap');
+  wrap.innerHTML = '';
+  item.options.forEach((optText, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    if (reveal) {
+      if (oi === item.correctIdx) btn.classList.add('correct');
+      else if (oi === chosen && chosen !== item.correctIdx) btn.classList.add('wrong');
+      btn.disabled = true;
+    } else if (oi === chosen) {
+      btn.classList.add('selected');
+    }
+    const ltr = document.createElement('span');
+    ltr.className = 'letter';
+    ltr.textContent = LETTERS[oi];
+    const tx = document.createElement('span');
+    tx.textContent = optText;
+    btn.appendChild(ltr); btn.appendChild(tx);
+    btn.addEventListener('click', () => selectOption(oi));
+    wrap.appendChild(btn);
+  });
+
+  if (reveal && item.orig.explain) {
+    $('explainText').textContent = item.orig.explain;
+    $('explainBox').classList.remove('hidden');
+  } else {
+    $('explainBox').classList.add('hidden');
+  }
+
+  $('btnPrev').disabled = state.idx === 0;
+  $('btnNext').disabled = state.idx === total - 1;
+
+  // Sidebar grid
+  const grid = $('navGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const b = document.createElement('button');
+    b.className = 'nav-dot';
+    b.textContent = i + 1;
+    if (i === state.idx) b.classList.add('current');
+    if (state.flags.has(i)) b.classList.add('flagged');
+    const a = state.answers[i];
+    if (a !== undefined) {
+      if (state.mode === 'practice' || state.submitted) {
+        b.classList.add(a === state.deck[i].correctIdx ? 'correct' : 'wrong');
+      } else {
+        b.classList.add('answered');
+      }
+    }
+    b.addEventListener('click', () => { state.idx = i; render(); });
+    grid.appendChild(b);
+  }
+}
+
+function selectOption(oi) {
+  if (state.submitted) return;
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = oi;
+  render();
+}
+
+function submitQuiz() {
+  if (!state.deck.length) return;
+  const total = state.deck.length;
+  const unanswered = total - Object.keys(state.answers).length;
+  if (unanswered > 0 && !confirm(`Còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài?`)) return;
+
+  state.submitted = true;
+  clearInterval(state.timerId);
+
+  let correct = 0, wrong = 0, skip = 0;
+  const wrongOrig = [];
+  state.deck.forEach((item, i) => {
+    const a = state.answers[i];
+    if (a === undefined) { skip++; wrongOrig.push(item.orig); }
+    else if (a === item.correctIdx) correct++;
+    else { wrong++; wrongOrig.push(item.orig); }
+  });
+  const score10 = ((correct / total) * 10).toFixed(2);
+  const pct = Math.round((correct / total) * 100);
+
+  if (!state.isCustom && state.part === 'all') {
+    try {
+      const prev = JSON.parse(localStorage.getItem(STORAGE_BEST) || 'null');
+      if (!prev || parseFloat(score10) >= parseFloat(prev.score10)) {
+        localStorage.setItem(STORAGE_BEST, JSON.stringify({
+          score10, correct, total, pct, time: state.seconds, date: new Date().toLocaleDateString('vi-VN')
+        }));
+      }
+    } catch (e) {}
+    updateBestBadge();
+  }
+
+  $('quizActiveView').classList.add('hidden');
+  const rv = $('resultView');
+  rv.classList.remove('hidden');
+
+  let reviewHtml = '';
+  state.deck.forEach((item, i) => {
+    const a = state.answers[i];
+    const cls = a === undefined ? 'skip' : (a === item.correctIdx ? 'ok' : 'bad');
+    const statusTxt = a === undefined ? 'Chưa chọn' : (a === item.correctIdx ? 'Đúng' : 'Sai');
+    const userTxt = a === undefined ? '—' : `${LETTERS[a]}. ${escapeHtml(item.options[a])}`;
+    const rightTxt = `${LETTERS[item.correctIdx]}. ${escapeHtml(item.options[item.correctIdx])}`;
+    reviewHtml += `
+      <div class="review-item ${cls}">
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13px;font-weight:700;">
+          <span>Câu ${i + 1} • ${escapeHtml(state.isCustom ? 'Tự tạo' : item.orig.label)}</span>
+          <span style="color:${cls==='ok'?'var(--ok)':cls==='bad'?'var(--bad)':'var(--warn)'}">${statusTxt}</span>
+        </div>
+        <div style="font-weight:700;margin-bottom:8px;">${escapeHtml(item.orig.q)}</div>
+        <div style="font-size:13.5px;margin-bottom:4px;">Bạn chọn: <strong>${userTxt}</strong></div>
+        <div style="font-size:13.5px;color:var(--ok);margin-bottom:${item.orig.explain?'8px':'0'};">Đáp án đúng: <strong>${rightTxt}</strong></div>
+        ${item.orig.explain ? `<div style="font-size:13px;color:var(--muted);background:var(--bg);padding:10px 12px;border-radius:9px;white-space:pre-wrap;">${escapeHtml(item.orig.explain)}</div>` : ''}
+      </div>`;
+  });
+
+  rv.innerHTML = `
+    <div class="card">
+      <div class="result-hero">
+        <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px;">KẾT QUẢ BÀI LÀM</div>
+        <div class="score-big">${score10} / 10</div>
+        <div style="font-size:15px;font-weight:600;margin-top:6px;">Đạt ${pct}% • Thời gian: ${formatTime(state.seconds)}</div>
+        <div class="stats-row">
+          <div class="stat-box"><strong style="color:var(--ok)">${correct}</strong><span>Đúng</span></div>
+          <div class="stat-box"><strong style="color:var(--bad)">${wrong}</strong><span>Sai</span></div>
+          <div class="stat-box"><strong style="color:var(--warn)">${skip}</strong><span>Bỏ qua</span></div>
+          <div class="stat-box"><strong>${total}</strong><span>Tổng số</span></div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn btn-primary" id="btnRetryAll">Làm lại toàn bộ</button>
+          ${wrongOrig.length ? `<button class="btn btn-success" id="btnRetryWrong">Ôn lại ${wrongOrig.length} câu chưa đúng</button>` : ''}
+          <button class="btn" id="btnBackQuiz">Xem lại từng câu</button>
+        </div>
+      </div>
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">Chi tiết bài làm &amp; lời giải</h3>
+      ${reviewHtml}
+    </div>
+  `;
+  $('btnRetryAll').onclick = () => buildDeck();
+  if (wrongOrig.length) $('btnRetryWrong').onclick = () => buildDeck(wrongOrig);
+  $('btnBackQuiz').onclick = () => {
+    rv.classList.add('hidden');
+    $('quizActiveView').classList.remove('hidden');
+    render();
+  };
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// Build Azota split text
+function buildAzotaBlocks(list) {
+  const qLines = [];
+  const eLines = [];
+  list.forEach((q, idx) => {
+    const num = idx + 1;
+    qLines.push(`Câu ${num}: ${q.q}`);
+    q.options.forEach((op, oi) => {
+      const star = oi === q.answer ? '*' : '';
+      qLines.push(`${star}${LETTERS[oi]}. ${op}`);
+    });
+    qLines.push('');
+    eLines.push(`Câu ${num} (${LETTERS[q.answer]}): ${(q.explain || '').replace(/\n+/g, ' ').trim()}`);
+  });
+  return { qText: qLines.join('\n').trim(), eText: eLines.join('\n\n').trim() };
+}
+
+// Azota Parser
+function parseAzotaText(raw) {
+  let text = raw.replace(/\r\n/g, '\n').trim();
+  const detailMap = {};
+  const tailMatch = text.search(/(?:^|\n)\s*(?:HƯỚNG DẪN GIẢI CHI TIẾT|ĐÁP ÁN VÀ LỜI GIẢI|BẢNG ĐÁP ÁN)/i);
+  if (tailMatch > 0) {
+    const tail = text.slice(tailMatch);
+    text = text.slice(0, tailMatch);
+    const tailBlocks = tail.split(/(?=^\s*Câu\s+\d+\s*[:.)])/im);
+    tailBlocks.forEach(b => {
+      const m = b.match(/^\s*Câu\s+(\d+)\s*[:.)]\s*([\s\S]*)/i);
+      if (m) detailMap[m[1]] = m[2].trim();
+    });
+  }
+  const blocks = text.split(/(?=^\s*Câu\s+\d+\s*[:.)])/im).filter(b => /^\s*Câu\s+\d+/i.test(b));
+  const parsed = [];
+  blocks.forEach((block, bi) => {
+    const headMatch = block.match(/^\s*Câu\s+(\d+)\s*[:.)]\s*([\s\S]*)/i);
+    if (!headMatch) return;
+    const numKey = headMatch[1];
+    let body = headMatch[2].trim();
+    let explain = '';
+    const expIdx = body.search(/(?:^|\n)\s*(?:Lời\s*giải|Giải\s*thích|Hướng\s*dẫn\s*giải|HDG)\s*[:.]/i);
+    if (expIdx >= 0) {
+      explain = body.slice(expIdx).replace(/^\s*(?:Lời\s*giải|Giải\s*thích|Hướng\s*dẫn\s*giải|HDG)\s*[:.]\s*/i, '').trim();
+      body = body.slice(0, expIdx).trim();
+    } else if (detailMap[numKey]) {
+      explain = detailMap[numKey];
+    }
+    const optRegex = /(?:^|\n)\s*(\*?)\s*([A-D])\s*[.)]\s*([\s\S]*?)(?=(?:\n\s*\*?\s*[A-D]\s*[.)])|$)/g;
+    const opts = [];
+    let ans = 0;
+    let firstOptPos = -1;
+    let m;
+    while ((m = optRegex.exec(body)) !== null) {
+      if (firstOptPos === -1) firstOptPos = m.index;
+      if (m[1] === '*') ans = opts.length;
+      opts.push(m[3].replace(/\s+/g, ' ').trim());
+    }
+    if (opts.length === 4 && firstOptPos > 0) {
+      const qText = body.slice(0, firstOptPos).replace(/\s+/g, ' ').trim();
+      parsed.push({ id: bi + 1, part: 1, label: `Câu ${bi + 1}`, q: qText, options: opts, answer: ans, explain });
+    }
+  });
+  return parsed;
+}
+
+// Events
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    $('tab-quiz').classList.toggle('hidden', tab !== 'quiz');
+    $('tab-custom').classList.toggle('hidden', tab !== 'custom');
+  });
+});
+
+$('filterPart').addEventListener('change', e => {
+  state.isCustom = false;
+  state.source = DEFAULT_QUESTIONS;
+  state.part = e.target.value;
+  buildDeck();
+});
+$('modeSelect').addEventListener('change', e => {
+  state.mode = e.target.value;
+  render();
+});
+$('shuffleQ').addEventListener('change', e => { state.shuffleQ = e.target.checked; buildDeck(); });
+$('shuffleOpt').addEventListener('change', e => { state.shuffleOpt = e.target.checked; buildDeck(); });
+$('btnRestart').addEventListener('click', () => buildDeck());
+$('btnPrev').addEventListener('click', () => { if (state.idx > 0) { state.idx--; render(); } });
+$('btnNext').addEventListener('click', () => { if (state.idx < state.deck.length - 1) { state.idx++; render(); } });
+$('btnFlag').addEventListener('click', () => {
+  if (state.flags.has(state.idx)) state.flags.delete(state.idx); else state.flags.add(state.idx);
+  render();
+});
+$('btnSubmit').addEventListener('click', submitQuiz);
+$('btnPause').addEventListener('click', () => {
+  state.paused = !state.paused;
+  $('btnPause').textContent = state.paused ? '▶' : '⏸';
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if ($('tab-quiz').classList.contains('hidden') || !$('resultView').classList.contains('hidden')) return;
+  if ($('azotaModal').classList.contains('open')) {
+    if (e.key === 'Escape') $('azotaModal').classList.remove('open');
+    return;
+  }
+  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (['1','2','3','4'].includes(k)) selectOption(Number(k) - 1);
+  else if (['a','b','c','d'].includes(k)) selectOption(LETTERS.indexOf(k.toUpperCase()));
+  else if (e.key === 'ArrowRight' && state.idx < state.deck.length - 1) { state.idx++; render(); }
+  else if (e.key === 'ArrowLeft' && state.idx > 0) { state.idx--; render(); }
+  else if (k === 'f') {
+    if (state.flags.has(state.idx)) state.flags.delete(state.idx); else state.flags.add(state.idx);
+    render();
+  }
+});
+
+// Theme toggle
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  $('btnTheme').textContent = t === 'dark' ? 'Giao diện sáng' : 'Giao diện tối';
+  localStorage.setItem('triet_mln_theme', t);
+}
+$('btnTheme').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+applyTheme(localStorage.getItem('triet_mln_theme') || 'light');
+
+// Azota Modal
+$('btnAzotaModal').addEventListener('click', () => {
+  const { qText, eText } = buildAzotaBlocks(DEFAULT_QUESTIONS);
+  $('modalPreQ').textContent = qText;
+  $('modalPreE').textContent = eText;
+  $('azotaModal').classList.add('open');
+});
+$('btnCloseModal').addEventListener('click', () => $('azotaModal').classList.remove('open'));
+$('azotaModal').addEventListener('click', e => { if (e.target === $('azotaModal')) $('azotaModal').classList.remove('open'); });
+$('modalCopyQ').addEventListener('click', () => copyText($('modalPreQ').textContent, 'Khối Đề + *Đáp án'));
+$('modalCopyE').addEventListener('click', () => copyText($('modalPreE').textContent, 'Khối Lời giải chi tiết'));
+
+// Custom Parser Events
+let customParsed = [];
+try {
+  const saved = localStorage.getItem(STORAGE_CUSTOM);
+  if (saved) {
+    customParsed = JSON.parse(saved);
+    if (customParsed.length) {
+      const b = buildAzotaBlocks(customParsed);
+      $('outAzotaQ').textContent = b.qText;
+      $('outAzotaExp').textContent = b.eText;
+      $('parseStatus').textContent = `Đang lưu bộ đề tự tạo gồm ${customParsed.length} câu trong trình duyệt.`;
+    }
+  }
+} catch (e) {}
+
+$('btnParse').addEventListener('click', () => {
+  const res = parseAzotaText($('customInput').value);
+  if (!res.length) {
+    $('parseStatus').textContent = 'Không tìm thấy câu hỏi hợp lệ. Kiểm tra lại định dạng "Câu 1: ... A. ... *B. ...".';
+    return;
+  }
+  customParsed = res;
+  localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(res));
+  const b = buildAzotaBlocks(res);
+  $('outAzotaQ').textContent = b.qText;
+  $('outAzotaExp').textContent = b.eText;
+  $('parseStatus').textContent = `Đã tách thành công ${res.length} câu hỏi (đã tách riêng lời giải khỏi đáp án D)!`;
+  showToast(`Đã tách ${res.length} câu hỏi`);
+});
+$('btnPlayCustom').addEventListener('click', () => {
+  if (!customParsed.length) return showToast('Hãy dán đề và bấm Phân tích trước!');
+  state.isCustom = true;
+  state.source = customParsed;
+  buildDeck();
+  document.querySelector('.tab-btn[data-tab="quiz"]').click();
+});
+$('btnLoadSample').addEventListener('click', () => {
+  const sample = DEFAULT_QUESTIONS.slice(0, 5);
+  const lines = sample.map((q, i) =>
+    `Câu ${i+1}: ${q.q}\n` +
+    q.options.map((op, oi) => `${oi===q.answer?'*':''}${LETTERS[oi]}. ${op}`).join('\n') +
+    `\nLời giải: ${(q.explain||'').replace(/\n+/g,' ')}`
+  ).join('\n\n');
+  $('customInput').value = lines;
+  showToast('Đã nạp 5 câu mẫu');
+});
+$('btnClearCustom').addEventListener('click', () => {
+  customParsed = [];
+  localStorage.removeItem(STORAGE_CUSTOM);
+  $('customInput').value = '';
+  $('outAzotaQ').textContent = '';
+  $('outAzotaExp').textContent = '';
+  $('parseStatus').textContent = 'Đã xóa bộ đề tự tạo.';
+});
+$('btnCopyPart1').addEventListener('click', () => copyText($('outAzotaQ').textContent, 'Khối 1 (Đề + *Đáp án)'));
+$('btnCopyPart2').addEventListener('click', () => copyText($('outAzotaExp').textContent, 'Khối 2 (Lời giải chi tiết)'));
+
+// Init
+updateBestBadge();
+buildDeck();
+</script>
+</body>
+</html>

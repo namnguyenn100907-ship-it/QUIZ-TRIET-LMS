@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương II – Quiz Triết Học Mác - Lênin (43 Câu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #0f766e;
+    --accent-dark: #0d5c56;
+    --accent-soft: #f0fdfa;
+    --accent-border: #99f6e4;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --ok: #16a34a;
+    --ok-soft: #f0fdf4;
+    --ok-border: #86efac;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --bad-border: #fca5a5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --warn-border: #fcd34d;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --card: #131c31;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #26324d;
+    --accent-soft: rgba(99, 102, 241, 0.14);
+    --accent-border: rgba(129, 140, 248, 0.35);
+    --ok-soft: rgba(22, 163, 74, 0.16);
+    --ok-border: rgba(74, 222, 128, 0.4);
+    --bad-soft: rgba(220, 38, 38, 0.16);
+    --bad-border: rgba(248, 113, 113, 0.4);
+    --warn-soft: rgba(217, 119, 6, 0.16);
+    --warn-border: rgba(251, 191, 36, 0.4);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, select, textarea, input { font-family: inherit; }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1180px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-home {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 10px; font-weight: 600; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    transition: all .15s;
+  }
+  .btn-home:hover { border-color: var(--accent); color: var(--accent); }
+  .ch-pills { display: flex; gap: 6px; }
+  .ch-pill {
+    padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid var(--border); color: var(--muted); transition: all .15s;
+  }
+  .ch-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .ch-pill.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    transition: all .15s;
+  }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .icon-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .icon-btn.primary:hover { background: var(--accent-dark); color: #fff; }
+
+  /* Container */
+  .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
+  .hero {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .hero-badge {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+    background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .hero h1 { font-size: clamp(20px, 3vw, 26px); font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+  .hero p { font-size: 13.5px; opacity: .92; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px;
+  }
+  .tab-btn {
+    cursor: pointer; padding: 9px 16px; border-radius: 10px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-weight: 700; font-size: 14px; transition: all .15s;
+  }
+  .tab-btn.active {
+    background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);
+  }
+  .tab-btn:hover:not(.active) { color: var(--text); background: var(--card); }
+
+  /* Controls bar */
+  .controls {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 16px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ctrl-select {
+    padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .toggle-chip {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+    padding: 6px 11px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); font-size: 12.5px; font-weight: 600; color: var(--muted);
+  }
+  .toggle-chip input { accent-color: var(--accent); cursor: pointer; }
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+    border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent-border);
+    color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px;
+  }
+  .timer-box button {
+    border: none; background: transparent; color: var(--accent); cursor: pointer; font-weight: 800; font-size: 12.5px;
+  }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 16px; }
+  .progress-meta {
+    display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600;
+  }
+  .progress-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width .25s ease; border-radius: 999px; }
+
+  /* Layout */
+  .quiz-grid { display: grid; grid-template-columns: 1fr 290px; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .quiz-grid { grid-template-columns: 1fr; } }
+
+  /* Question Card */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .q-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .q-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-num {
+    font-size: 13px; font-weight: 800; color: #fff; background: var(--accent);
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .q-part {
+    font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg);
+    border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px;
+  }
+  .btn-flag {
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    padding: 5px 11px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--muted); font-size: 12.5px; font-weight: 600;
+  }
+  .btn-flag.flagged { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+  .q-text { font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 18px; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    width: 100%; text-align: left; cursor: pointer;
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 13px 15px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 14.5px; line-height: 1.48; transition: all .14s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .opt .letter {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+  }
+  .opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.selected .letter { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .opt.correct { border-color: var(--ok); background: var(--ok-soft); }
+  .opt.correct .letter { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .opt.wrong .letter { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .opt:disabled { cursor: default; }
+
+  /* Explanation box */
+  .explain-box {
+    margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    font-size: 14px; line-height: 1.6; white-space: pre-wrap;
+  }
+  .explain-title {
+    font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--accent); margin-bottom: 6px;
+  }
+
+  /* Nav Footer */
+  .q-footer {
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+    padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text); transition: all .15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-dark); color: #fff; }
+  .btn-success { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .btn-success:hover { opacity: .92; color: #fff; border-color: var(--ok); }
+
+  /* Sidebar Navigator */
+  .sidebar-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px; box-shadow: var(--shadow); position: sticky; top: 72px;
+  }
+  .sidebar-title { font-size: 13.5px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+  .nav-dot {
+    aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--muted); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; position: relative; transition: all .12s;
+  }
+  .nav-dot:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-dot.current { outline: 2.5px solid var(--accent); outline-offset: 1px; color: var(--text); }
+  .nav-dot.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .nav-dot.correct { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .nav-dot.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .nav-dot.flagged::after {
+    content: ""; position: absolute; top: 2px; right: 2px; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--warn);
+  }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .shortcut-hint {
+    font-size: 11.5px; color: var(--muted); background: var(--bg); border-radius: 9px; padding: 8px 10px; line-height: 1.5;
+  }
+  kbd {
+    font-family: inherit; font-size: 11px; font-weight: 700; padding: 1px 5px;
+    border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--text);
+  }
+
+  /* Results */
+  .result-hero {
+    text-align: center; padding: 28px 20px; border-radius: 16px;
+    background: var(--accent-soft); border: 1px solid var(--accent-border); margin-bottom: 20px;
+  }
+  .score-big { font-size: 48px; font-weight: 800; color: var(--accent); line-height: 1.05; }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0;
+  }
+  @media (max-width: 600px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+  .stat-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center;
+  }
+  .stat-box strong { display: block; font-size: 22px; font-weight: 800; }
+  .stat-box span { font-size: 12px; color: var(--muted); }
+  .review-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 16px; margin-bottom: 12px;
+  }
+  .review-item.ok { border-left: 4px solid var(--ok); }
+  .review-item.bad { border-left: 4px solid var(--bad); }
+  .review-item.skip { border-left: 4px solid var(--warn); }
+
+  /* Custom parser tab */
+  textarea.code-area {
+    width: 100%; min-height: 220px; padding: 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 13.5px; line-height: 1.55; resize: vertical;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+  .out-box {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+  }
+  .out-box-head {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700;
+  }
+  .out-box pre {
+    white-space: pre-wrap; word-break: break-word; font-size: 12.5px; max-height: 280px; overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.5;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    max-width: 920px; width: 100%; max-height: 88vh; overflow: auto; padding: 22px; box-shadow: var(--shadow);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 200;
+    background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(10px);
+    transition: all .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .hidden { display: none !important; }
+  .source-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="nav-left">
+      <a href="index.html" class="btn-home">← Trang chủ</a>
+      <nav class="ch-pills">
+        <a href="chuong1.html" class="ch-pill ">Ch. I (40)</a>
+        <a href="chuong2.html" class="ch-pill active">Ch. II (43)</a>
+        <a href="chuong3.html" class="ch-pill ">Ch. III (32)</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="btnAzotaModal">Xuất Azota</button>
+      <button class="icon-btn" id="btnTheme">Giao diện tối</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="hero-badge">TRIẾT HỌC MÁC – LÊNIN • ĐHBK – ĐHQG TP.HCM</span>
+    <h1>Chương II: Chủ nghĩa duy vật biện chứng</h1>
+    <p>Vật chất – ý thức, phép biện chứng duy vật, 2 nguyên lý, 3 quy luật, lý luận nhận thức • Tổng cộng <strong>43 câu hỏi</strong> (Phần I LMS: 30 câu • Phần II Cô Trần Thị Hoa: 13 câu)</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="quiz">Làm Quiz (43 câu)</button>
+    <button class="tab-btn" data-tab="custom">Tự tạo Quiz (Dán đề kiểu Azota)</button>
+  </div>
+
+  <!-- TAB 1: QUIZ -->
+  <section id="tab-quiz">
+    <div class="controls">
+      <div class="ctrl-group">
+        <select id="filterPart" class="ctrl-select" title="Lọc phần">
+          <option value="all">Tất cả (43 câu)</option>
+          <option value="1">Phần I – LMS (30 câu)</option>
+          <option value="2">Phần II – Cô Hoa (13 câu)</option>
+        </select>
+        <select id="modeSelect" class="ctrl-select" title="Chế độ làm bài">
+          <option value="practice">Chế độ: Ôn tập (hiện đáp án ngay)</option>
+          <option value="exam">Chế độ: Thi thử (chấm khi nộp bài)</option>
+        </select>
+        <label class="toggle-chip"><input type="checkbox" id="shuffleQ"> Đảo câu</label>
+        <label class="toggle-chip"><input type="checkbox" id="shuffleOpt"> Đảo đáp án</label>
+        <button class="icon-btn" id="btnRestart">Làm mới</button>
+      </div>
+      <div class="timer-box">
+        <span id="timerDisplay">00:00</span>
+        <button id="btnPause" title="Tạm dừng / Tiếp tục">⏸</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressText">Đã trả lời: 0/43</span>
+        <span id="bestBadge"></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div id="quizActiveView" class="quiz-grid">
+      <div class="card">
+        <div class="q-head">
+          <div class="q-badges">
+            <span class="q-num" id="qNum">Câu 1</span>
+            <span class="q-part" id="qPartLabel">Phần I</span>
+          </div>
+          <button class="btn-flag" id="btnFlag">Đánh dấu</button>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsWrap"></div>
+        <div class="explain-box hidden" id="explainBox">
+          <div class="explain-title">Giải thích chi tiết</div>
+          <div id="explainText"></div>
+        </div>
+        <div class="q-footer">
+          <button class="btn" id="btnPrev">← Câu trước</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-success" id="btnSubmit">Nộp bài &amp; Xem kết quả</button>
+            <button class="btn btn-primary" id="btnNext">Câu tiếp →</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar-card">
+        <div class="sidebar-title">
+          <span>Bảng câu hỏi</span>
+          <span id="sidebarCount"></span>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend">
+          <span><i style="background:var(--ok)"></i>Đúng</span>
+          <span><i style="background:var(--bad)"></i>Sai</span>
+          <span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>Đã chọn</span>
+          <span><i style="background:var(--warn)"></i>Đánh dấu</span>
+        </div>
+        <div class="shortcut-hint">
+          Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> chọn đáp án • <kbd>←</kbd>/<kbd>→</kbd> chuyển câu • <kbd>F</kbd> đánh dấu.
+        </div>
+        <p class="source-note">Nguồn: BTTN - Chương II (LMS).docx (30 câu LMS + 13 câu Cô Trần Thị Hoa). Lưu ý Câu 25 gốc ghi nhầm năm 1987 (thực tế 1897).</p>
+      </aside>
+    </div>
+
+    <div id="resultView" class="hidden"></div>
+  </section>
+
+  <!-- TAB 2: CUSTOM PARSER -->
+  <section id="tab-custom" class="hidden">
+    <div class="card">
+      <h2 style="font-size:18px;font-weight:800;margin-bottom:6px;">Tự tạo Quiz từ văn bản kiểu Azota</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">
+        Dán đề có dạng <code>Câu 1: ... A. ... *B. ... Lời giải: ...</code> (hoặc <code>Giải thích:</code> / khối <code>HƯỚNG DẪN GIẢI CHI TIẾT</code> ở cuối đề). Hệ thống tự tách riêng phần lời giải khỏi đáp án D, cho phép làm quiz trực tiếp hoặc copy 2 khối tách riêng để dán vào Azota.
+      </p>
+      <textarea id="customInput" class="code-area" placeholder="Ví dụ:&#10;Câu 1: Vấn đề cơ bản của triết học là mối quan hệ giữa:&#10;A. Tự nhiên và xã hội&#10;*B. Tư duy và tồn tại&#10;C. Vật chất và vận động&#10;D. Ý thức và ngôn ngữ&#10;Lời giải: Theo Ph. Ăngghen, vấn đề cơ bản lớn của mọi triết học là quan hệ giữa tư duy với tồn tại."></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-primary" id="btnParse">Phân tích &amp; Tách lời giải</button>
+        <button class="btn btn-success" id="btnPlayCustom">Làm Quiz từ đề này</button>
+        <button class="btn" id="btnLoadSample">Nạp đề mẫu Chương II</button>
+        <button class="btn" id="btnClearCustom">Xóa bộ đề tự tạo</button>
+      </div>
+      <div id="parseStatus" style="margin-top:10px;font-size:13px;font-weight:600;color:var(--accent);"></div>
+      <div class="two-col">
+        <div class="out-box">
+          <div class="out-box-head">
+            <span>Khối 1: Đề + *Đáp án (dán Azota)</span>
+            <button class="icon-btn" id="btnCopyPart1">Copy</button>
+          </div>
+          <pre id="outAzotaQ"></pre>
+        </div>
+        <div class="out-box">
+          <div class="out-box-head">
+            <span>Khối 2: Lời giải chi tiết tách riêng</span>
+            <button class="icon-btn" id="btnCopyPart2">Copy</button>
+          </div>
+          <pre id="outAzotaExp"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- AZOTA MODAL -->
+<div class="modal-backdrop" id="azotaModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 style="font-size:18px;font-weight:800;">Code chuẩn Azota – Chương II (43 câu)</h2>
+      <button class="icon-btn" id="btnCloseModal">Đóng ✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+      Đã tách riêng <strong>Khối Đề + *Đáp án</strong> (tránh dính lời giải vào câu D) và <strong>Khối Lời giải chi tiết</strong> để bạn dùng linh hoạt khi dán vào Azota hoặc lưu tài liệu.
+    </p>
+    <div class="two-col">
+      <div class="out-box">
+        <div class="out-box-head">
+          <span>Đề + *Đáp án đúng</span>
+          <button class="icon-btn" id="modalCopyQ">Copy</button>
+        </div>
+        <pre id="modalPreQ"></pre>
+      </div>
+      <div class="out-box">
+        <div class="out-box-head">
+          <span>Lời giải chi tiết</span>
+          <button class="icon-btn" id="modalCopyE">Copy</button>
+        </div>
+        <pre id="modalPreE"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_QUESTIONS = [{"id": 1, "part": 1, "label": "Câu 1 (LMS)", "q": "Theo chủ nghĩa duy vật biện chứng, quá trình chủ thể nhận thức đưa ra được những kết luận có tính bản chất về khách thể nhận thức là:", "options": ["nhận thức kinh nghiệm", "nhận thức lý tính", "nhận thức đời thường", "nhận thức cảm tính"], "answer": 1, "explain": "Nhận thức cảm tính: Giai đoạn đầu tiên của quá trình nhận thức, dựa trên sự tiếp xúc trực tiếp của các giác quan với khách thể. Kết quả của giai đoạn này là hình thành các hình ảnh, cảm giác, tri giác về sự vật, hiện tượng.\nNhận thức lý tính: Giai đoạn cao hơn, trong đó chủ thể sử dụng tư duy trừu tượng để phân tích, tổng hợp, so sánh, khái quát hóa, đi sâu vào bản chất của sự vật, hiện tượng. Kết quả là hình thành nên các khái niệm, phán đoán, suy luận, lý luận.\nMối quan hệ: Nhận thức lý tính dựa trên nền tảng của nhận thức cảm tính. Nhận thức cảm tính cung cấp tư liệu cho nhận thức lý tính, còn nhận thức lý tính giúp con người hiểu sâu sắc hơn về thế giới khách quan.\nTính bản chất: Nhận thức lý tính có khả năng vạch ra bản chất của sự vật, hiện tượng, tức là những thuộc tính, quy luật vốn có của nó, không phụ thuộc vào ý thức của con người. Điều này giúp con người có thể hiểu rõ bản chất của thế giới và vận dụng vào thực tiễn.\nVí dụ: Khi quan sát một cái cây, ta có thể nhận thức cảm tính về màu sắc, hình dáng, kích thước của nó. Nhưng để hiểu rõ hơn về cấu trúc, chức năng của cây, quá trình sinh trưởng, phát triển của nó, ta cần đến nhận thức lý tính."}, {"id": 2, "part": 1, "label": "Câu 2 (LMS)", "q": "Ăngghen xác định đối tượng nghiên cứu của phép biện chứng là khoa học về:", "options": ["những mối liên hệ của tự nhiên, xã hội và tư duy", "những quy luật phổ biến nhất của mọi vận động", "những quá trình hình thành và phát triển của vũ trụ", "những mặt đối lập lẫn nhau trong mọi sự vật, hiện tượng"], "answer": 1, "explain": "Theo Ăngghen, đối tượng nghiên cứu của phép biện chứng là khoa học về những quy luật phổ biến của sự vận động và sự phát triển của tự nhiên, xã hội loài người và tư duy. Nói cách khác, phép biện chứng nghiên cứu các quy luật chung nhất chi phối sự vận động, biến đổi và phát triển của thế giới vật chất, của xã hội loài người và của tư duy con người."}, {"id": 3, "part": 1, "label": "Câu 3 (LMS)", "q": "Trong triết học Mác – Lênin, mối liên hệ phổ biến, khách quan, bản chất, bền vững, tất yếu giữa các đối tượng và nhất định tác động khi có các điều kiện phù hợp được gọi là:", "options": ["nguyên lý", "phạm trù", "quy luật", "khái niệm"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Quy luật là mối liên hệ phổ biến, khách quan, bản chất, bền vững, tất yếu giữa các đối tượng và nhất định tác động khi có các điều kiện phù hợp."}, {"id": 4, "part": 1, "label": "Câu 4 (LMS)", "q": "Tri thức của học phần triết học Mác – Lênin xác định: biện chứng là khái niệm dùng để chỉ những mối liên hệ qua lại lẫn nhau, sự vận động và phát triển của bản thân:", "options": ["ý niệm tuyệt đối", "thế giới vật chất", "sự vật, hiện tượng", "tự nhiên và xã hội"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Biện chứng là khái niệm dùng để chỉ những mối liên hệ, tương tác, chuyển hóa và vận động, phát triển theo quy luật của các sự vật, hiện tượng, quá trình trong tự nhiên, xã hội và tư duy."}, {"id": 5, "part": 1, "label": "Câu 5 (LMS)", "q": "Hạn chế trong quan điểm về vật chất của chủ nghĩa duy vật máy móc, siêu hình thế kỷ XV–XVIII là:", "options": ["đồng nhất vật chất với khối lượng", "gắn chặt vật chất với vận động", "đặt vật chất trong mối liên hệ phổ biến", "xem vật chất có tính khách quan"], "answer": 0, "explain": "Chủ nghĩa duy vật máy móc, siêu hình thế kỷ XV–XVIII có những hạn chế cơ bản trong quan điểm về vật chất, đó là: đồng nhất vật chất với những dạng cụ thể của nó (như nguyên tử, khối lượng), coi vật chất là tĩnh tại, bất biến, không vận động và phát triển, và phương pháp siêu hình, xem xét sự vật, hiện tượng cô lập, tách rời, không có sự liên hệ, tác động qua lại lẫn nhau."}, {"id": 6, "part": 1, "label": "Câu 6 (LMS)", "q": "Khi Democritos xem “Atom” là yếu tố đầu tiên cơ bản tạo nên thế giới, ông đã thể hiện quan điểm triết học của:", "options": ["chủ nghĩa duy vật biện chứng", "chủ nghĩa duy vật siêu hình", "chủ nghĩa duy vật tầm thường", "chủ nghĩa duy vật chất phác"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Democritos là nhà triết học duy vật cổ đại Hy Lạp, tiêu biểu cho chủ nghĩa duy vật chất phác (tự phát) khi quy bản nguyên của thế giới về nguyên tử (Atom)."}, {"id": 7, "part": 1, "label": "Câu 7 (LMS)", "q": "Phạm trù triết học dùng để chỉ “Những mặt, những thuộc tính không những có ở một sự vật, hiện tượng, mà còn lặp lại trong nhiều sự vật, hiện tượng khác” được gọi là:", "options": ["cái riêng", "cái chung", "cái đơn nhất", "cái đặc thù"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Theo cặp phạm trù cái riêng – cái chung – cái đơn nhất: cái chung chỉ những mặt, thuộc tính không những có ở một sự vật, hiện tượng, mà còn lặp lại trong nhiều sự vật, hiện tượng khác."}, {"id": 8, "part": 1, "label": "Câu 8 (LMS)", "q": "Khi xem xét ý thức theo chiều sâu của thế giới nội tâm con người, ý thức gồm:", "options": ["vô thức, cái siêu ngã và ý chí", "tự ý thức, tiềm thức và vô thức", "trí tuệ nhân tạo và tri thức", "tri thức, tình cảm và ý chí"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Xem xét ý thức theo chiều sâu của thế giới nội tâm con người, kết cấu ý thức gồm: tự ý thức, tiềm thức và vô thức. (Còn tri thức, tình cảm, ý chí là xét theo lát cắt ngang/các yếu tố hợp thành cơ bản)."}, {"id": 9, "part": 1, "label": "Câu 9 (LMS)", "q": "Ăngghen định nghĩa ngắn gọn “Vận động” là", "options": ["sự di chuyển vị trí", "mọi sự thay đổi", "sự tác động qua lại", "không gian di chuyển"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Ph. Ăngghen định nghĩa: \"Vận động, hiểu theo nghĩa chung nhất… bao gồm tất cả mọi sự thay đổi và mọi quá trình diễn ra trong vũ trụ\"."}, {"id": 10, "part": 1, "label": "Câu 10 (LMS)", "q": "Trong phép biện chứng duy vật, quy luật chuyển hóa từ những sự thay đổi về lượng dẫn đến sự thay đổi về chất và ngược lại chỉ ra:", "options": ["cách thức (phương thức) của sự vận động, phát triển => Quy luật lượng – chất", "khuynh hướng của sự vận động, phát triển => Quy luật phủ định của phủ định", "nguồn gốc của sự vận động, phát triển => Quy luật mâu thuẫn", "nguyên nhân của sự vận động, phát triển"], "answer": 0, "explain": "Giữ nguyên ghi chú gốc trong phương án: (A) Quy luật lượng – chất chỉ ra cách thức/phương thức vận động, phát triển; (B) Quy luật phủ định của phủ định chỉ ra khuynh hướng; (C) Quy luật mâu thuẫn chỉ ra nguồn gốc, động lực."}, {"id": 11, "part": 1, "label": "Câu 11 (LMS)", "q": "Trong nguyên lý mối liên hệ phổ biến của phép biện chứng duy vật, các mối liên hệ có những tính chất nào?", "options": ["Tính hệ thống - tính cụ thể - tính chủ quan", "Tính cụ thể - tính phổ biến - tính đa dạng", "Tính khách quan - tính phổ biến - tính đa dạng", "Tính trừu tượng - tính khách quan - tính phổ biến"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Nguyên lý về mối liên hệ phổ biến xác định 3 tính chất cơ bản của các mối liên hệ: tính khách quan, tính phổ biến và tính đa dạng, phong phú."}, {"id": 12, "part": 1, "label": "Câu 12 (LMS)", "q": "Phạm trù triết học dùng để chỉ các mặt, các đặc điểm chỉ có ở một sự vật, hiện tượng mà không lặp lại ở sự vật, hiện tượng nào khác được gọi là:", "options": ["cái chung", "cái phổ biến", "cái đơn nhất", "cái riêng"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Cái đơn nhất là phạm trù dùng để chỉ các mặt, các đặc điểm chỉ vốn có ở một sự vật, hiện tượng nhất định mà không lặp lại ở sự vật, hiện tượng nào khác."}, {"id": 13, "part": 1, "label": "Câu 13 (LMS)", "q": "Nguyên lý về sự phát triển của phép biện chứng duy vật khẳng định sự phát triển có:", "options": ["tính trừu tượng - tính khách quan - tính phổ biến – tính kế thừa", "tính hệ thống - tính cụ thể - tính chủ quan – tính đa dạng", "tính khách quan - tính phổ biến - tính đa dạng – tính kế thừa", "tính cụ thể - tính phổ biến - tính đa dạng – tính chủ quan"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Bốn tính chất cơ bản của sự phát triển gồm: tính khách quan, tính phổ biến, tính đa dạng phong phú và tính kế thừa."}, {"id": 14, "part": 1, "label": "Câu 14 (LMS)", "q": "Lý luận nhận thức của chủ nghĩa duy vật biện chứng cho rằng khâu trung gian chuyển từ nhận thức cảm tính lên nhận thức lý tính là:", "options": ["biểu tượng", "suy luận", "khái niệm", "phán đoán"], "answer": 0, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Biểu tượng là hình thức cao nhất và phức tạp nhất của nhận thức cảm tính, đồng thời là khâu trung gian chuyển từ nhận thức cảm tính lên nhận thức lý tính."}, {"id": 15, "part": 1, "label": "Câu 15 (LMS)", "q": "Định nghĩa kinh điển của Lênin về vật chất đã giải quyết vấn đề cơ bản của triết học trên lập trường của:", "options": ["chủ nghĩa duy vật siêu hình", "chủ nghĩa duy tâm khách quan", "chủ nghĩa duy tâm chủ quan", "chủ nghĩa duy vật biện chứng"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Định nghĩa vật chất của V.I. Lênin giải quyết cả hai mặt của vấn đề cơ bản của triết học trên lập trường của chủ nghĩa duy vật biện chứng."}, {"id": 16, "part": 1, "label": "Câu 16 (LMS)", "q": "Lý luận nhận thức duy vật biện chứng cho rằng sự phản ánh một vài thuộc tính bên ngoài của đối tượng, khi đối tượng tiếp xúc trực tiếp với chủ thể nhận thức là:", "options": ["phán đoán", "suy luận", "cảm giác", "biểu tượng"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Cảm giác là hình thức đầu tiên, đơn giản nhất của nhận thức cảm tính, phản ánh từng thuộc tính riêng lẻ, bề ngoài của sự vật khi trực tiếp tác động lên giác quan."}, {"id": 17, "part": 1, "label": "Câu 17 (LMS)", "q": "Theo chủ nghĩa duy vật biện chứng, quá trình chủ thể nhận thức thu nhận được những tư liệu phong phú đa dạng về khách thể nhận thức là:", "options": ["nhận thức cảm tính", "nhận thức lý tính", "nhận thức lý luận", "nhận thức khoa học"], "answer": 0, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Nhận thức cảm tính là giai đoạn đầu, cung cấp những tư liệu phong phú, đa dạng về bề ngoài sự vật cho nhận thức lý tính xử lý."}, {"id": 18, "part": 1, "label": "Câu 18 (LMS)", "q": "Theo quy luật phủ định của phủ định, khuynh hướng của sự phát triển được biểu thị bằng đường:", "options": ["elip lặp lại", "thẳng vô tận", "xoáy ốc đi lên", "tròn lặp lại"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Quy luật phủ định của phủ định khái quát sự phát triển tiến lên không theo đường thẳng hay vòng tròn khép kín mà theo đường “xoáy ốc”."}, {"id": 19, "part": 1, "label": "Câu 19 (LMS)", "q": "Chủ nghĩa duy vật biện chứng đã cho rằng sự xuất hiện của bất kỳ phạm trù mới nào cũng đều được quy định bởi chính tiến trình phát triển của:", "options": ["kỹ năng", "thói quen", "kinh nghiệm", "nhận thức"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Phạm trù triết học hình thành và phát triển cùng với quá trình nhận thức thực tiễn của con người về thế giới khách quan."}, {"id": 20, "part": 1, "label": "Câu 20 (LMS)", "q": "Theo quan điểm của triết học Mác – Lênin, ý thức là quá trình thống nhất của ba mặt giữa chủ thể và đối tượng phản ánh:", "options": ["hiện thực hóa mô hình - trao đổi thông tin - mô hình hóa đối tượng", "trao đổi thông tin - mô hình hóa đối tượng - hiện thực hóa mô hình", "trao đổi thông tin - hiện thực hóa mô hình - mô hình hóa đối tượng", "mô hình hóa đối tượng - trao đổi thông tin - hiện thực hóa mô hình"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Theo giáo trình, bản chất năng động, sáng tạo của ý thức thể hiện qua 3 mặt thống nhất theo trình tự: (1) trao đổi thông tin giữa chủ thể và đối tượng phản ánh; (2) mô hình hóa đối tượng trong tư duy dưới dạng hình ảnh tinh thần; (3) chuyển hóa/hiện thực hóa mô hình từ tư duy ra hiện thực khách quan."}, {"id": 21, "part": 1, "label": "Câu 21 (LMS)", "q": "Khi nghiên cứu sự vận động, phát triển của các mặt đối lập, quy luật mâu thuẫn trong phép biện chứng duy vật khẳng định rằng sự thống nhất của các mặt đối lập mang tính:", "options": ["tương đối, tạm thời", "cụ thể, khách quan", "tuyệt đối, vĩnh viễn => sự đấu tranh", "đa dạng, phong phú"], "answer": 0, "explain": "Giữ nguyên ghi chú gốc ở phương án C: sự thống nhất của các mặt đối lập mang tính tương đối, tạm thời; còn sự đấu tranh giữa các mặt đối lập mới mang tính tuyệt đối, vĩnh viễn."}, {"id": 22, "part": 1, "label": "Câu 22 (LMS)", "q": "Khi đưa ra quan điểm vật chất quyết định ý thức, chủ nghĩa duy vật biện chứng đã khẳng định vật chất quyết định:", "options": ["nguồn gốc, nội dung, bản chất, kết cấu, sự vận động và phát triển của ý thức", "nguồn gốc, hình thức, bản chất, kết quả, mối liên hệ và sự vận động của ý thức", "nguồn gốc, nội dung, hiện tượng, kết cấu, sự vận động đi lên của ý thức", "kết cấu, hiện tượng, bản chất, kết quả, sự vận động và phát triển của ý thức"], "answer": 0, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Theo giáo trình, vật chất quyết định: nguồn gốc của ý thức; nội dung của ý thức; bản chất của ý thức; sự vận động và phát triển của ý thức (và kết cấu của ý thức)."}, {"id": 23, "part": 1, "label": "Câu 23 (LMS)", "q": "Phép biện chứng duy vật nghiên cứu mối liên hệ:", "options": ["bản chất sâu xa", "khách quan nhất", "bên trong sự vật", "phổ biến nhất"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Phép biện chứng duy vật là học thuyết về mối liên hệ phổ biến và về sự phát triển — nghiên cứu các mối liên hệ chung nhất, phổ biến nhất của tự nhiên, xã hội và tư duy."}, {"id": 24, "part": 1, "label": "Câu 24 (LMS)", "q": "Theo chủ nghĩa duy vật biện chứng, yếu tố quan trọng nhất quyết định sự ra đời của ý thức là:", "options": ["ngôn ngữ", "thể thao", "lao động", "văn hóa"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Nguồn gốc xã hội (trực tiếp nhất là lao động, cùng với ngôn ngữ) quyết định sự ra đời của ý thức; trong đó lao động là yếu tố quan trọng nhất."}, {"id": 25, "part": 1, "label": "Câu 25 (LMS)", "q": "Thomson phát hiện ra điện tử là một trong những thành phần cấu tạo nên nguyên tử năm 1987 đã:", "options": ["chứng minh nguyên tử có hạt nhân và điện tử", "bác bỏ quan niệm nguyên tử phân chia được", "bác bỏ quan niệm nguyên tử là nhỏ nhất", "chứng minh hạt nhân luôn trung hòa về điện"], "answer": 2, "explain": "[Lưu ý đính chính năm: tài liệu gốc gõ nhầm \"năm 1987\", sự kiện J.J. Thomson phát hiện ra electron diễn ra năm 1897.] Phát hiện điện tử bác bỏ quan niệm cũ cho rằng nguyên tử là giới hạn cuối cùng, nhỏ nhất và không thể phân chia."}, {"id": 26, "part": 1, "label": "Câu 26 (LMS)", "q": "Phép biện chứng duy vật đã khẳng định ranh giới giữa tất nhiên với ngẫu nhiên có tính chất:", "options": ["tuyệt đối", "thống nhất", "rõ ràng", "tương đối"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Ranh giới giữa tất nhiên và ngẫu nhiên chỉ mang tính chất tương đối; trong những điều kiện nhất định chúng có thể chuyển hóa lẫn nhau."}, {"id": 27, "part": 1, "label": "Câu 27 (LMS)", "q": "Triết học Mác – Lênin khẳng định: ý thức không phải là sự vật, mà chỉ là:", "options": ["bản thân chính sự vật trong óc người", "cái được phản ánh trong trực quan", "suy luận lý tính trong bộ óc con người", "hình ảnh của sự vật ở trong óc người"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Theo giáo trình, ý thức là hình ảnh chủ quan của thế giới khách quan — là hình ảnh của sự vật ở trong óc người, chứ không phải bản thân sự vật."}, {"id": 28, "part": 1, "label": "Câu 28 (LMS)", "q": "Triết học Mác – Lênin khẳng định nguyên nhân và kết quả có thể:", "options": ["phụ thuộc lẫn nhau", "chuyển hóa lẫn nhau", "song hành với nhau", "đối lập với nhau"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Nguyên nhân và kết quả có thể chuyển hóa lẫn nhau: kết quả trong mối liên hệ này có thể trở thành nguyên nhân trong mối liên hệ khác."}, {"id": 29, "part": 1, "label": "Câu 29 (LMS)", "q": "Triết học Mác – Lênin xác định hạt nhân của phép biện chứng duy vật là:", "options": ["quy luật mâu thuẫn (quy luật thống nhất và đấu tranh giữa các mặt đối lập)", "quy luật lượng - chất", "quy luật phủ định", "quy luật đồng nhất"], "answer": 0, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Quy luật thống nhất và đấu tranh giữa các mặt đối lập (quy luật mâu thuẫn) là hạt nhân của phép biện chứng duy vật, chỉ ra nguồn gốc, động lực bên trong của sự vận động, phát triển."}, {"id": 30, "part": 1, "label": "Câu 30 (LMS)", "q": "Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là SAI?", "options": ["Một nội dung chỉ có một hình thức và ngược lại", "Muốn biến đổi sự vật trước hết phải thay đổi nội dung", "Hình thức của sự vật, hiện tượng do nội dung quyết định", "Hình thức xuất hiện trong sự quy định của nội dung"], "answer": 0, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Luận điểm A SAI vì cùng một nội dung có thể biểu hiện qua nhiều hình thức khác nhau và ngược lại, một hình thức có thể chứa đựng nhiều nội dung khác nhau."}, {"id": 31, "part": 2, "label": "Phần II – Câu 1 gốc", "q": "Nghiên cứu ý thức như là thuộc tính phổ biến của mọi dạng vật chất, từ giới vô sinh đến giới hữu sinh, mà cao nhất là con người, thể hiện lập trường của:", "options": ["Chủ nghĩa Duy Vật Biện Chứng", "Chủ nghĩa Duy Vật “Vật Hoạt Luận”", "Chủ nghĩa Duy Tâm Khách Quan", "Chủ nghĩa Duy Tâm Chủ Quan"], "answer": 1, "explain": "Nguyên văn Phần II – Câu 1 (3 phương án nhiễu được bổ sung để tạo quiz trắc nghiệm): \"Nghiên cứu ý thức như là thuộc tính phổ biến của mọi dạng vật chất, từ giới vô sinh đến giới hữu sinh, mà cao nhất là con người, thể hiện lập trường của Chủ nghĩa Duy Vật “Vật Hoạt Luận”.\""}, {"id": 32, "part": 2, "label": "Phần II – Câu 2 gốc", "q": "Nghiên cứu về nguồn gốc tự nhiên của ý thức, chủ nghĩa duy vật biện chứng khẳng định ý thức chỉ là thuộc tính của một dạng vật chất sống, có tổ chức cao nhất là:", "options": ["bộ óc người", "mọi sinh vật bậc cao", "hệ thần kinh thực vật", "tế bào thần kinh nói chung"], "answer": 0, "explain": "Nguyên văn Phần II – Câu 2 (3 phương án nhiễu được bổ sung): \"Nghiên cứu về nguồn gốc tự nhiên của ý thức, chủ nghĩa duy vật biện chứng khẳng định ý thức chỉ là thuộc tính của một dạng vật chất sống, có tổ chức cao nhất là bộ óc người.\""}, {"id": 33, "part": 2, "label": "Phần II – Câu 3 gốc", "q": "Theo quan điểm của chủ nghĩa duy vật biện chứng, kết quả sự phản ánh là:", "options": ["vật tác động biến mất hoàn toàn sau khi va chạm.", "vật nhận tác động tạo ra vật chất mới tách rời thực tại.", "vật nhận tác động mang nội dung thông tin của vật tác động.", "sự đồng nhất hoàn toàn về vật chất giữa hai đối tượng."], "answer": 2, "explain": "Nguyên văn Phần II – Câu 3 (3 phương án nhiễu được bổ sung): \"Theo quan điểm của chủ nghĩa duy vật biện chứng, kết quả sự phản ánh là vật nhận tác động mang nội dung thông tin của vật tác động.\""}, {"id": 34, "part": 2, "label": "Phần II – Câu 4 gốc", "q": "Dựa trên những thành tựu của khoa sinh lý học thần kinh, chủ nghĩa duy vật biện chứng khẳng định hình thức phản ánh cơ bản nhất của động vật có hệ thần kinh trung ương là:", "options": ["phản ánh vật lý – hóa học", "phản ánh sinh học thực vật", "phản ánh ý thức xã hội", "phản ánh tâm lý"], "answer": 3, "explain": "Nguyên văn Phần II – Câu 4 (3 phương án nhiễu được bổ sung): \"Dựa trên những thành tựu của khoa sinh lý học thần kinh, chủ nghĩa duy vật biện chứng khẳng định hình thức phản ánh cơ bản nhất của động vật có hệ thần kinh trung ương là phản ánh tâm lý.\""}, {"id": 35, "part": 2, "label": "Phần II – Câu 5 gốc", "q": "Theo quan điểm của chủ nghĩa duy vật biện chứng, trong các cơ thể sống có tính định hướng giúp cho chúng thích nghi với môi trường để tồn tại, do vậy trình độ phản ánh đặc trưng của chúng là:", "options": ["phản ánh vật lý", "phản ánh hóa học", "phản ánh sinh học", "phản ánh ý thức"], "answer": 2, "explain": "Nguyên văn Phần II – Câu 5 (3 phương án nhiễu được bổ sung): \"Theo quan điểm của chủ nghĩa duy vật biện chứng, trong các cơ thể sống có tính định hướng giúp cho chúng thích nghi với môi trường để tồn tại, do vậy trình độ phản ánh đặc trưng của chúng là phản ánh sinh học.\""}, {"id": 36, "part": 2, "label": "Phần II – Câu 6 gốc", "q": "Theo quan điểm của chủ nghĩa duy vật biện chứng, nguồn gốc trực tiếp quyết định sự ra đời của ý thức là:", "options": ["nguồn gốc tự nhiên", "nguồn gốc xã hội", "nguồn gốc tâm linh", "nguồn gốc sinh học"], "answer": 1, "explain": "Nguyên văn Phần II – Câu 6 (3 phương án nhiễu được bổ sung): \"Theo quan điểm của chủ nghĩa duy vật biện chứng, nguồn gốc trực tiếp quyết định sự ra đời của ý thức là nguồn gốc xã hội.\""}, {"id": 37, "part": 2, "label": "Phần II – Câu 7 gốc", "q": "Dựa trên lý luận của triết học Mác – Lênin, cơ sở lý luận của nguyên lý về mối liên hệ phổ biến là nội dung của:", "options": ["tính thống nhất tinh thần của thế giới", "ý niệm tuyệt đối tồn tại khách quan", "tính thống nhất vật chất", "sự tác động chủ quan của ý thức con người"], "answer": 2, "explain": "Nguyên văn Phần II – Câu 7 (3 phương án nhiễu được bổ sung): \"Dựa trên lý luận của triết học Mác – Lênin, cơ sở lý luận của nguyên lý về mối liên hệ phổ biến là nội dung của tính thống nhất vật chất.\""}, {"id": 38, "part": 2, "label": "Phần II – Câu 8 gốc", "q": "Trong nguyên lý về mối liên hệ phổ biến, việc phân loại các mối liên hệ như mối liên hệ tất nhiên – ngẫu nhiên, mối liên hệ biện chứng – không biện chứng, mối liên hệ chủ yếu – thứ yếu… dựa trên cơ sở:", "options": ["tính chất và vai trò của từng mối liên hệ.", "cảm nhận chủ quan của người nghiên cứu.", "thứ tự thời gian xuất hiện của sự vật.", "kích thước và vị trí không gian của sự vật."], "answer": 0, "explain": "Nguyên văn Phần II – Câu 8 (3 phương án nhiễu được bổ sung): \"Trong nguyên lý về mối liên hệ phổ biến, việc phân loại các mối liên hệ như mối liên hệ tất nhiên – ngẫu nhiên, mối liên hệ biện chứng – không biện chứng, mối liên hệ chủ yếu – thứ yếu… dựa trên cơ sở tính chất và vai trò của từng mối liên hệ.\""}, {"id": 39, "part": 2, "label": "Phần II – Câu 9 gốc", "q": "Khi nghiên cứu về nguyên lý phát triển, phép biện chứng duy vật xác định “một dạng của phát triển diễn ra theo cách từ từ và thường là sự biến đổi hình thức của tồn tại xã hội từ đơn giản đến phức tạp” được gọi là:", "options": ["cách mạng", "bước nhảy", "tiến hóa", "thoái hóa"], "answer": 2, "explain": "Nguyên văn Phần II – Câu 9 (3 phương án nhiễu được bổ sung): \"Khi nghiên cứu về nguyên lý phát triển, phép biện chứng duy vật xác định “một dạng của phát triển diễn ra theo cách từ từ và thường là sự biến đổi hình thức của tồn tại xã hội từ đơn giản đến phức tạp” được gọi là tiến hóa.\""}, {"id": 40, "part": 2, "label": "Phần II – Câu 10 gốc", "q": "Ý nghĩa phương pháp luận trong nguyên lý về mối liên hệ phổ biến đã đưa ra nguyên tắc nền tảng cho hoạt động của con người và cơ sở lý luận của nó là:", "options": ["quan điểm phát triển; dựa trên tính đa dạng và tính kế thừa.", "quan điểm lịch sử – cụ thể; dựa trên tính phong phú của sự vật.", "quan điểm toàn diện; dựa trên tính khách quan và tính phổ biến của các mối liên hệ.", "quan điểm phiến diện; dựa trên tính chủ quan của nhận thức."], "answer": 2, "explain": "Nguyên văn Phần II – Câu 10 (3 phương án nhiễu được bổ sung): \"Ý nghĩa phương pháp luận trong nguyên lý về mối liên hệ phổ biến đã đưa ra nguyên tắc nền tảng cho hoạt động của con người là quan điểm toàn diện và cơ sở lý luận của quan điểm này dựa trên tính khách quan và tính phổ biến của các mối liên hệ.\""}, {"id": 41, "part": 2, "label": "Phần II – Câu 11 gốc", "q": "Ý nghĩa phương pháp luận trong nguyên lý về sự phát triển đã đưa ra nguyên tắc nền tảng cho hoạt động của con người và cơ sở lý luận của nó là:", "options": ["quan điểm lịch sử – cụ thể; dựa trên tính phong phú của sự vật hiện tượng.", "quan điểm toàn diện; dựa trên tính khách quan và phổ biến.", "quan điểm siêu hình; dựa trên tính bất biến của sự vật.", "quan điểm chiết trung; dựa trên sự kết hợp cơ học các mặt đối lập."], "answer": 0, "explain": "Nguyên văn Phần II – Câu 11 (3 phương án nhiễu được bổ sung): \"Ý nghĩa phương pháp luận trong nguyên lý về sự phát triển đã đưa ra nguyên tắc nền tảng cho hoạt động của con người là quan điểm lịch sử – cụ thể và cơ sở lý luận của quan điểm này dựa trên tính phong phú của sự vật hiện tượng.\""}, {"id": 42, "part": 2, "label": "Phần II – Câu 12 gốc", "q": "Thuật ngụy biện đã dựa trên cơ sở nào khi xem xét các sự vật hiện tượng?", "options": ["Xem xét sự vật trong mối liên hệ khách quan và phổ biến.", "Đánh tráo các mối liên hệ cơ bản thành không cơ bản và ngược lại.", "Kết hợp vô nguyên tắc những mối liên hệ khác nhau không có cơ sở.", "Xem xét sự vật ở trạng thái cô lập, tĩnh tại, không biến đổi."], "answer": 1, "explain": "Nguyên văn Phần II – Câu 12 (giữ nguyên ghi chú `=>`, bổ sung 3 phương án nhiễu): \"Đánh tráo các mối liên hệ cơ bản thành không cơ bản và ngược lại.\" (Lưu ý phân biệt: phương án C mô tả thuật chiết trung; phương án D mô tả phương pháp siêu hình)."}, {"id": 43, "part": 2, "label": "Phần II – Câu 13 gốc", "q": "Nội dung của cặp phạm trù khả năng – hiện thực trong phép biện chứng duy vật yêu cầu khi đặt ra mục đích, xây dựng công trình, thực hiện hành vi, con người cần xuất phát từ:", "options": ["ý muốn chủ quan và cảm hứng cá nhân.", "những giả định trừu tượng chưa có cơ sở.", "những khả năng thực tế.", "các tiền lệ hoàn toàn giống nhau trong quá khứ."], "answer": 2, "explain": "Nguyên văn Phần II – Câu 13 (3 phương án nhiễu được bổ sung): \"Nội dung của cặp phạm trù khả năng – hiện thực trong phép biện chứng duy vật yêu cầu khi đặt ra mục đích, xây dựng công trình, thực hiện hành vi, con người cần xuất phát từ những khả năng thực tế.\""}];
+const STORAGE_BEST = "triet_mln_chuong2_best";
+const STORAGE_CUSTOM = "triet_mln_chuong2_custom";
+const LETTERS = ['A','B','C','D'];
+
+let state = {
+  source: DEFAULT_QUESTIONS,
+  isCustom: false,
+  deck: [],
+  idx: 0,
+  answers: {},   // deckPos -> chosen option display index
+  flags: new Set(),
+  submitted: false,
+  mode: 'practice',
+  part: 'all',
+  shuffleQ: false,
+  shuffleOpt: false,
+  seconds: 0,
+  paused: false,
+  timerId: null
+};
+
+const $ = id => document.getElementById(id);
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tid);
+  showToast._tid = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function copyText(txt, label) {
+  if (!txt) return showToast('Chưa có nội dung để copy');
+  navigator.clipboard.writeText(txt).then(() => showToast('Đã copy ' + label))
+    .catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Đã copy ' + label);
+    });
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+function startTimer(reset = true) {
+  if (reset) state.seconds = 0;
+  clearInterval(state.timerId);
+  $('timerDisplay').textContent = formatTime(state.seconds);
+  state.timerId = setInterval(() => {
+    if (!state.paused && !state.submitted) {
+      state.seconds++;
+      $('timerDisplay').textContent = formatTime(state.seconds);
+    }
+  }, 1000);
+}
+
+function buildDeck(subsetOverride = null) {
+  let items = subsetOverride ? subsetOverride : state.source.filter(q => {
+    if (state.isCustom || state.part === 'all') return true;
+    return String(q.part) === state.part;
+  });
+  if (state.shuffleQ && !subsetOverride) items = shuffleArr(items);
+  state.deck = items.map(q => {
+    let idxs = [0, 1, 2, 3];
+    if (state.shuffleOpt) idxs = shuffleArr(idxs);
+    return {
+      orig: q,
+      options: idxs.map(i => q.options[i]),
+      correctIdx: idxs.indexOf(q.answer)
+    };
+  });
+  state.idx = 0;
+  state.answers = {};
+  state.flags = new Set();
+  state.submitted = false;
+  state.paused = false;
+  $('btnPause').textContent = '⏸';
+  $('resultView').classList.add('hidden');
+  $('quizActiveView').classList.remove('hidden');
+  startTimer(true);
+  render();
+}
+
+function updateBestBadge() {
+  try {
+    const raw = localStorage.getItem(STORAGE_BEST);
+    if (!raw) { $('bestBadge').textContent = ''; return; }
+    const b = JSON.parse(raw);
+    $('bestBadge').textContent = `Điểm cao nhất: ${b.score10}/10 (${b.correct}/${b.total} câu)`;
+  } catch (e) { $('bestBadge').textContent = ''; }
+}
+
+function render() {
+  const total = state.deck.length;
+  if (!total) {
+    $('qText').textContent = 'Không có câu hỏi nào trong bộ lọc hiện tại.';
+    $('optionsWrap').innerHTML = '';
+    $('navGrid').innerHTML = '';
+    return;
+  }
+  const item = state.deck[state.idx];
+  const answeredCount = Object.keys(state.answers).length;
+  $('progressText').textContent = `Đã trả lời: ${answeredCount}/${total}${state.isCustom ? ' (Đề tự tạo)' : ''}`;
+  $('progressFill').style.width = `${Math.round(answeredCount / total * 100)}%`;
+  $('sidebarCount').textContent = `${state.idx + 1}/${total}`;
+
+  $('qNum').textContent = `Câu ${state.idx + 1}`;
+  $('qPartLabel').textContent = state.isCustom ? 'Tự tạo' : item.orig.label;
+  $('qText').textContent = item.orig.q;
+
+  const isFlagged = state.flags.has(state.idx);
+  $('btnFlag').classList.toggle('flagged', isFlagged);
+  $('btnFlag').textContent = isFlagged ? '★ Đã đánh dấu' : '☆ Đánh dấu';
+
+  const chosen = state.answers[state.idx];
+  const reveal = (state.mode === 'practice' && chosen !== undefined) || state.submitted;
+
+  const wrap = $('optionsWrap');
+  wrap.innerHTML = '';
+  item.options.forEach((optText, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    if (reveal) {
+      if (oi === item.correctIdx) btn.classList.add('correct');
+      else if (oi === chosen && chosen !== item.correctIdx) btn.classList.add('wrong');
+      btn.disabled = true;
+    } else if (oi === chosen) {
+      btn.classList.add('selected');
+    }
+    const ltr = document.createElement('span');
+    ltr.className = 'letter';
+    ltr.textContent = LETTERS[oi];
+    const tx = document.createElement('span');
+    tx.textContent = optText;
+    btn.appendChild(ltr); btn.appendChild(tx);
+    btn.addEventListener('click', () => selectOption(oi));
+    wrap.appendChild(btn);
+  });
+
+  if (reveal && item.orig.explain) {
+    $('explainText').textContent = item.orig.explain;
+    $('explainBox').classList.remove('hidden');
+  } else {
+    $('explainBox').classList.add('hidden');
+  }
+
+  $('btnPrev').disabled = state.idx === 0;
+  $('btnNext').disabled = state.idx === total - 1;
+
+  // Sidebar grid
+  const grid = $('navGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const b = document.createElement('button');
+    b.className = 'nav-dot';
+    b.textContent = i + 1;
+    if (i === state.idx) b.classList.add('current');
+    if (state.flags.has(i)) b.classList.add('flagged');
+    const a = state.answers[i];
+    if (a !== undefined) {
+      if (state.mode === 'practice' || state.submitted) {
+        b.classList.add(a === state.deck[i].correctIdx ? 'correct' : 'wrong');
+      } else {
+        b.classList.add('answered');
+      }
+    }
+    b.addEventListener('click', () => { state.idx = i; render(); });
+    grid.appendChild(b);
+  }
+}
+
+function selectOption(oi) {
+  if (state.submitted) return;
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = oi;
+  render();
+}
+
+function submitQuiz() {
+  if (!state.deck.length) return;
+  const total = state.deck.length;
+  const unanswered = total - Object.keys(state.answers).length;
+  if (unanswered > 0 && !confirm(`Còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài?`)) return;
+
+  state.submitted = true;
+  clearInterval(state.timerId);
+
+  let correct = 0, wrong = 0, skip = 0;
+  const wrongOrig = [];
+  state.deck.forEach((item, i) => {
+    const a = state.answers[i];
+    if (a === undefined) { skip++; wrongOrig.push(item.orig); }
+    else if (a === item.correctIdx) correct++;
+    else { wrong++; wrongOrig.push(item.orig); }
+  });
+  const score10 = ((correct / total) * 10).toFixed(2);
+  const pct = Math.round((correct / total) * 100);
+
+  if (!state.isCustom && state.part === 'all') {
+    try {
+      const prev = JSON.parse(localStorage.getItem(STORAGE_BEST) || 'null');
+      if (!prev || parseFloat(score10) >= parseFloat(prev.score10)) {
+        localStorage.setItem(STORAGE_BEST, JSON.stringify({
+          score10, correct, total, pct, time: state.seconds, date: new Date().toLocaleDateString('vi-VN')
+        }));
+      }
+    } catch (e) {}
+    updateBestBadge();
+  }
+
+  $('quizActiveView').classList.add('hidden');
+  const rv = $('resultView');
+  rv.classList.remove('hidden');
+
+  let reviewHtml = '';
+  state.deck.forEach((item, i) => {
+    const a = state.answers[i];
+    const cls = a === undefined ? 'skip' : (a === item.correctIdx ? 'ok' : 'bad');
+    const statusTxt = a === undefined ? 'Chưa chọn' : (a === item.correctIdx ? 'Đúng' : 'Sai');
+    const userTxt = a === undefined ? '—' : `${LETTERS[a]}. ${escapeHtml(item.options[a])}`;
+    const rightTxt = `${LETTERS[item.correctIdx]}. ${escapeHtml(item.options[item.correctIdx])}`;
+    reviewHtml += `
+      <div class="review-item ${cls}">
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13px;font-weight:700;">
+          <span>Câu ${i + 1} • ${escapeHtml(state.isCustom ? 'Tự tạo' : item.orig.label)}</span>
+          <span style="color:${cls==='ok'?'var(--ok)':cls==='bad'?'var(--bad)':'var(--warn)'}">${statusTxt}</span>
+        </div>
+        <div style="font-weight:700;margin-bottom:8px;">${escapeHtml(item.orig.q)}</div>
+        <div style="font-size:13.5px;margin-bottom:4px;">Bạn chọn: <strong>${userTxt}</strong></div>
+        <div style="font-size:13.5px;color:var(--ok);margin-bottom:${item.orig.explain?'8px':'0'};">Đáp án đúng: <strong>${rightTxt}</strong></div>
+        ${item.orig.explain ? `<div style="font-size:13px;color:var(--muted);background:var(--bg);padding:10px 12px;border-radius:9px;white-space:pre-wrap;">${escapeHtml(item.orig.explain)}</div>` : ''}
+      </div>`;
+  });
+
+  rv.innerHTML = `
+    <div class="card">
+      <div class="result-hero">
+        <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px;">KẾT QUẢ BÀI LÀM</div>
+        <div class="score-big">${score10} / 10</div>
+        <div style="font-size:15px;font-weight:600;margin-top:6px;">Đạt ${pct}% • Thời gian: ${formatTime(state.seconds)}</div>
+        <div class="stats-row">
+          <div class="stat-box"><strong style="color:var(--ok)">${correct}</strong><span>Đúng</span></div>
+          <div class="stat-box"><strong style="color:var(--bad)">${wrong}</strong><span>Sai</span></div>
+          <div class="stat-box"><strong style="color:var(--warn)">${skip}</strong><span>Bỏ qua</span></div>
+          <div class="stat-box"><strong>${total}</strong><span>Tổng số</span></div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn btn-primary" id="btnRetryAll">Làm lại toàn bộ</button>
+          ${wrongOrig.length ? `<button class="btn btn-success" id="btnRetryWrong">Ôn lại ${wrongOrig.length} câu chưa đúng</button>` : ''}
+          <button class="btn" id="btnBackQuiz">Xem lại từng câu</button>
+        </div>
+      </div>
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">Chi tiết bài làm &amp; lời giải</h3>
+      ${reviewHtml}
+    </div>
+  `;
+  $('btnRetryAll').onclick = () => buildDeck();
+  if (wrongOrig.length) $('btnRetryWrong').onclick = () => buildDeck(wrongOrig);
+  $('btnBackQuiz').onclick = () => {
+    rv.classList.add('hidden');
+    $('quizActiveView').classList.remove('hidden');
+    render();
+  };
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// Build Azota split text
+function buildAzotaBlocks(list) {
+  const qLines = [];
+  const eLines = [];
+  list.forEach((q, idx) => {
+    const num = idx + 1;
+    qLines.push(`Câu ${num}: ${q.q}`);
+    q.options.forEach((op, oi) => {
+      const star = oi === q.answer ? '*' : '';
+      qLines.push(`${star}${LETTERS[oi]}. ${op}`);
+    });
+    qLines.push('');
+    eLines.push(`Câu ${num} (${LETTERS[q.answer]}): ${(q.explain || '').replace(/\n+/g, ' ').trim()}`);
+  });
+  return { qText: qLines.join('\n').trim(), eText: eLines.join('\n\n').trim() };
+}
+
+// Azota Parser
+function parseAzotaText(raw) {
+  let text = raw.replace(/\r\n/g, '\n').trim();
+  const detailMap = {};
+  const tailMatch = text.search(/(?:^|\n)\s*(?:HƯỚNG DẪN GIẢI CHI TIẾT|ĐÁP ÁN VÀ LỜI GIẢI|BẢNG ĐÁP ÁN)/i);
+  if (tailMatch > 0) {
+    const tail = text.slice(tailMatch);
+    text = text.slice(0, tailMatch);
+    const tailBlocks = tail.split(/(?=^\s*Câu\s+\d+\s*[:.)])/im);
+    tailBlocks.forEach(b => {
+      const m = b.match(/^\s*Câu\s+(\d+)\s*[:.)]\s*([\s\S]*)/i);
+      if (m) detailMap[m[1]] = m[2].trim();
+    });
+  }
+  const blocks = text.split(/(?=^\s*Câu\s+\d+\s*[:.)])/im).filter(b => /^\s*Câu\s+\d+/i.test(b));
+  const parsed = [];
+  blocks.forEach((block, bi) => {
+    const headMatch = block.match(/^\s*Câu\s+(\d+)\s*[:.)]\s*([\s\S]*)/i);
+    if (!headMatch) return;
+    const numKey = headMatch[1];
+    let body = headMatch[2].trim();
+    let explain = '';
+    const expIdx = body.search(/(?:^|\n)\s*(?:Lời\s*giải|Giải\s*thích|Hướng\s*dẫn\s*giải|HDG)\s*[:.]/i);
+    if (expIdx >= 0) {
+      explain = body.slice(expIdx).replace(/^\s*(?:Lời\s*giải|Giải\s*thích|Hướng\s*dẫn\s*giải|HDG)\s*[:.]\s*/i, '').trim();
+      body = body.slice(0, expIdx).trim();
+    } else if (detailMap[numKey]) {
+      explain = detailMap[numKey];
+    }
+    const optRegex = /(?:^|\n)\s*(\*?)\s*([A-D])\s*[.)]\s*([\s\S]*?)(?=(?:\n\s*\*?\s*[A-D]\s*[.)])|$)/g;
+    const opts = [];
+    let ans = 0;
+    let firstOptPos = -1;
+    let m;
+    while ((m = optRegex.exec(body)) !== null) {
+      if (firstOptPos === -1) firstOptPos = m.index;
+      if (m[1] === '*') ans = opts.length;
+      opts.push(m[3].replace(/\s+/g, ' ').trim());
+    }
+    if (opts.length === 4 && firstOptPos > 0) {
+      const qText = body.slice(0, firstOptPos).replace(/\s+/g, ' ').trim();
+      parsed.push({ id: bi + 1, part: 1, label: `Câu ${bi + 1}`, q: qText, options: opts, answer: ans, explain });
+    }
+  });
+  return parsed;
+}
+
+// Events
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    $('tab-quiz').classList.toggle('hidden', tab !== 'quiz');
+    $('tab-custom').classList.toggle('hidden', tab !== 'custom');
+  });
+});
+
+$('filterPart').addEventListener('change', e => {
+  state.isCustom = false;
+  state.source = DEFAULT_QUESTIONS;
+  state.part = e.target.value;
+  buildDeck();
+});
+$('modeSelect').addEventListener('change', e => {
+  state.mode = e.target.value;
+  render();
+});
+$('shuffleQ').addEventListener('change', e => { state.shuffleQ = e.target.checked; buildDeck(); });
+$('shuffleOpt').addEventListener('change', e => { state.shuffleOpt = e.target.checked; buildDeck(); });
+$('btnRestart').addEventListener('click', () => buildDeck());
+$('btnPrev').addEventListener('click', () => { if (state.idx > 0) { state.idx--; render(); } });
+$('btnNext').addEventListener('click', () => { if (state.idx < state.deck.length - 1) { state.idx++; render(); } });
+$('btnFlag').addEventListener('click', () => {
+  if (state.flags.has(state.idx)) state.flags.delete(state.idx); else state.flags.add(state.idx);
+  render();
+});
+$('btnSubmit').addEventListener('click', submitQuiz);
+$('btnPause').addEventListener('click', () => {
+  state.paused = !state.paused;
+  $('btnPause').textContent = state.paused ? '▶' : '⏸';
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if ($('tab-quiz').classList.contains('hidden') || !$('resultView').classList.contains('hidden')) return;
+  if ($('azotaModal').classList.contains('open')) {
+    if (e.key === 'Escape') $('azotaModal').classList.remove('open');
+    return;
+  }
+  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (['1','2','3','4'].includes(k)) selectOption(Number(k) - 1);
+  else if (['a','b','c','d'].includes(k)) selectOption(LETTERS.indexOf(k.toUpperCase()));
+  else if (e.key === 'ArrowRight' && state.idx < state.deck.length - 1) { state.idx++; render(); }
+  else if (e.key === 'ArrowLeft' && state.idx > 0) { state.idx--; render(); }
+  else if (k === 'f') {
+    if (state.flags.has(state.idx)) state.flags.delete(state.idx); else state.flags.add(state.idx);
+    render();
+  }
+});
+
+// Theme toggle
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  $('btnTheme').textContent = t === 'dark' ? 'Giao diện sáng' : 'Giao diện tối';
+  localStorage.setItem('triet_mln_theme', t);
+}
+$('btnTheme').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+applyTheme(localStorage.getItem('triet_mln_theme') || 'light');
+
+// Azota Modal
+$('btnAzotaModal').addEventListener('click', () => {
+  const { qText, eText } = buildAzotaBlocks(DEFAULT_QUESTIONS);
+  $('modalPreQ').textContent = qText;
+  $('modalPreE').textContent = eText;
+  $('azotaModal').classList.add('open');
+});
+$('btnCloseModal').addEventListener('click', () => $('azotaModal').classList.remove('open'));
+$('azotaModal').addEventListener('click', e => { if (e.target === $('azotaModal')) $('azotaModal').classList.remove('open'); });
+$('modalCopyQ').addEventListener('click', () => copyText($('modalPreQ').textContent, 'Khối Đề + *Đáp án'));
+$('modalCopyE').addEventListener('click', () => copyText($('modalPreE').textContent, 'Khối Lời giải chi tiết'));
+
+// Custom Parser Events
+let customParsed = [];
+try {
+  const saved = localStorage.getItem(STORAGE_CUSTOM);
+  if (saved) {
+    customParsed = JSON.parse(saved);
+    if (customParsed.length) {
+      const b = buildAzotaBlocks(customParsed);
+      $('outAzotaQ').textContent = b.qText;
+      $('outAzotaExp').textContent = b.eText;
+      $('parseStatus').textContent = `Đang lưu bộ đề tự tạo gồm ${customParsed.length} câu trong trình duyệt.`;
+    }
+  }
+} catch (e) {}
+
+$('btnParse').addEventListener('click', () => {
+  const res = parseAzotaText($('customInput').value);
+  if (!res.length) {
+    $('parseStatus').textContent = 'Không tìm thấy câu hỏi hợp lệ. Kiểm tra lại định dạng "Câu 1: ... A. ... *B. ...".';
+    return;
+  }
+  customParsed = res;
+  localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(res));
+  const b = buildAzotaBlocks(res);
+  $('outAzotaQ').textContent = b.qText;
+  $('outAzotaExp').textContent = b.eText;
+  $('parseStatus').textContent = `Đã tách thành công ${res.length} câu hỏi (đã tách riêng lời giải khỏi đáp án D)!`;
+  showToast(`Đã tách ${res.length} câu hỏi`);
+});
+$('btnPlayCustom').addEventListener('click', () => {
+  if (!customParsed.length) return showToast('Hãy dán đề và bấm Phân tích trước!');
+  state.isCustom = true;
+  state.source = customParsed;
+  buildDeck();
+  document.querySelector('.tab-btn[data-tab="quiz"]').click();
+});
+$('btnLoadSample').addEventListener('click', () => {
+  const sample = DEFAULT_QUESTIONS.slice(0, 5);
+  const lines = sample.map((q, i) =>
+    `Câu ${i+1}: ${q.q}\n` +
+    q.options.map((op, oi) => `${oi===q.answer?'*':''}${LETTERS[oi]}. ${op}`).join('\n') +
+    `\nLời giải: ${(q.explain||'').replace(/\n+/g,' ')}`
+  ).join('\n\n');
+  $('customInput').value = lines;
+  showToast('Đã nạp 5 câu mẫu');
+});
+$('btnClearCustom').addEventListener('click', () => {
+  customParsed = [];
+  localStorage.removeItem(STORAGE_CUSTOM);
+  $('customInput').value = '';
+  $('outAzotaQ').textContent = '';
+  $('outAzotaExp').textContent = '';
+  $('parseStatus').textContent = 'Đã xóa bộ đề tự tạo.';
+});
+$('btnCopyPart1').addEventListener('click', () => copyText($('outAzotaQ').textContent, 'Khối 1 (Đề + *Đáp án)'));
+$('btnCopyPart2').addEventListener('click', () => copyText($('outAzotaExp').textContent, 'Khối 2 (Lời giải chi tiết)'));
+
+// Init
+updateBestBadge();
+buildDeck();
+</script>
+</body>
+</html>

@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chương III – Quiz Triết Học Mác - Lênin (32 Câu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #4338ca;
+    --accent-dark: #3730a3;
+    --accent-soft: #eef2ff;
+    --accent-border: #c7d2fe;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --ok: #16a34a;
+    --ok-soft: #f0fdf4;
+    --ok-border: #86efac;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --bad-border: #fca5a5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --warn-border: #fcd34d;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --card: #131c31;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #26324d;
+    --accent-soft: rgba(99, 102, 241, 0.14);
+    --accent-border: rgba(129, 140, 248, 0.35);
+    --ok-soft: rgba(22, 163, 74, 0.16);
+    --ok-border: rgba(74, 222, 128, 0.4);
+    --bad-soft: rgba(220, 38, 38, 0.16);
+    --bad-border: rgba(248, 113, 113, 0.4);
+    --warn-soft: rgba(217, 119, 6, 0.16);
+    --warn-border: rgba(251, 191, 36, 0.4);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, select, textarea, input { font-family: inherit; }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1180px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-home {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 10px; font-weight: 600; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    transition: all .15s;
+  }
+  .btn-home:hover { border-color: var(--accent); color: var(--accent); }
+  .ch-pills { display: flex; gap: 6px; }
+  .ch-pill {
+    padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid var(--border); color: var(--muted); transition: all .15s;
+  }
+  .ch-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .ch-pill.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    transition: all .15s;
+  }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .icon-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .icon-btn.primary:hover { background: var(--accent-dark); color: #fff; }
+
+  /* Container */
+  .container { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
+  .hero {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color: #fff; border-radius: 18px; padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .hero-badge {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+    background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .hero h1 { font-size: clamp(20px, 3vw, 26px); font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+  .hero p { font-size: 13.5px; opacity: .92; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px;
+  }
+  .tab-btn {
+    cursor: pointer; padding: 9px 16px; border-radius: 10px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-weight: 700; font-size: 14px; transition: all .15s;
+  }
+  .tab-btn.active {
+    background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);
+  }
+  .tab-btn:hover:not(.active) { color: var(--text); background: var(--card); }
+
+  /* Controls bar */
+  .controls {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 16px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ctrl-select {
+    padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .toggle-chip {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+    padding: 6px 11px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); font-size: 12.5px; font-weight: 600; color: var(--muted);
+  }
+  .toggle-chip input { accent-color: var(--accent); cursor: pointer; }
+  .timer-box {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+    border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--accent-border);
+    color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px;
+  }
+  .timer-box button {
+    border: none; background: transparent; color: var(--accent); cursor: pointer; font-weight: 800; font-size: 12.5px;
+  }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 16px; }
+  .progress-meta {
+    display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600;
+  }
+  .progress-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width .25s ease; border-radius: 999px; }
+
+  /* Layout */
+  .quiz-grid { display: grid; grid-template-columns: 1fr 290px; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .quiz-grid { grid-template-columns: 1fr; } }
+
+  /* Question Card */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .q-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .q-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-num {
+    font-size: 13px; font-weight: 800; color: #fff; background: var(--accent);
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .q-part {
+    font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg);
+    border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px;
+  }
+  .btn-flag {
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    padding: 5px 11px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--muted); font-size: 12.5px; font-weight: 600;
+  }
+  .btn-flag.flagged { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+  .q-text { font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 18px; }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    width: 100%; text-align: left; cursor: pointer;
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 13px 15px; border-radius: 12px;
+    border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 14.5px; line-height: 1.48; transition: all .14s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .opt .letter {
+    flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+  }
+  .opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.selected .letter { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .opt.correct { border-color: var(--ok); background: var(--ok-soft); }
+  .opt.correct .letter { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .opt.wrong .letter { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .opt:disabled { cursor: default; }
+
+  /* Explanation box */
+  .explain-box {
+    margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    font-size: 14px; line-height: 1.6; white-space: pre-wrap;
+  }
+  .explain-title {
+    font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--accent); margin-bottom: 6px;
+  }
+
+  /* Nav Footer */
+  .q-footer {
+    margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+    padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text); transition: all .15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-dark); color: #fff; }
+  .btn-success { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .btn-success:hover { opacity: .92; color: #fff; border-color: var(--ok); }
+
+  /* Sidebar Navigator */
+  .sidebar-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px; box-shadow: var(--shadow); position: sticky; top: 72px;
+  }
+  .sidebar-title { font-size: 13.5px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 14px; }
+  .nav-dot {
+    aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--muted); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; position: relative; transition: all .12s;
+  }
+  .nav-dot:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-dot.current { outline: 2.5px solid var(--accent); outline-offset: 1px; color: var(--text); }
+  .nav-dot.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .nav-dot.correct { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .nav-dot.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .nav-dot.flagged::after {
+    content: ""; position: absolute; top: 2px; right: 2px; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--warn);
+  }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .shortcut-hint {
+    font-size: 11.5px; color: var(--muted); background: var(--bg); border-radius: 9px; padding: 8px 10px; line-height: 1.5;
+  }
+  kbd {
+    font-family: inherit; font-size: 11px; font-weight: 700; padding: 1px 5px;
+    border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--text);
+  }
+
+  /* Results */
+  .result-hero {
+    text-align: center; padding: 28px 20px; border-radius: 16px;
+    background: var(--accent-soft); border: 1px solid var(--accent-border); margin-bottom: 20px;
+  }
+  .score-big { font-size: 48px; font-weight: 800; color: var(--accent); line-height: 1.05; }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0;
+  }
+  @media (max-width: 600px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+  .stat-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center;
+  }
+  .stat-box strong { display: block; font-size: 22px; font-weight: 800; }
+  .stat-box span { font-size: 12px; color: var(--muted); }
+  .review-item {
+    background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 16px; margin-bottom: 12px;
+  }
+  .review-item.ok { border-left: 4px solid var(--ok); }
+  .review-item.bad { border-left: 4px solid var(--bad); }
+  .review-item.skip { border-left: 4px solid var(--warn); }
+
+  /* Custom parser tab */
+  textarea.code-area {
+    width: 100%; min-height: 220px; padding: 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-size: 13.5px; line-height: 1.55; resize: vertical;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
+  .out-box {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+  }
+  .out-box-head {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700;
+  }
+  .out-box pre {
+    white-space: pre-wrap; word-break: break-word; font-size: 12.5px; max-height: 280px; overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.5;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    max-width: 920px; width: 100%; max-height: 88vh; overflow: auto; padding: 22px; box-shadow: var(--shadow);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 200;
+    background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(10px);
+    transition: all .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .hidden { display: none !important; }
+  .source-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="nav-left">
+      <a href="index.html" class="btn-home">← Trang chủ</a>
+      <nav class="ch-pills">
+        <a href="chuong1.html" class="ch-pill ">Ch. I (40)</a>
+        <a href="chuong2.html" class="ch-pill ">Ch. II (43)</a>
+        <a href="chuong3.html" class="ch-pill active">Ch. III (32)</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="btnAzotaModal">Xuất Azota</button>
+      <button class="icon-btn" id="btnTheme">Giao diện tối</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="hero-badge">TRIẾT HỌC MÁC – LÊNIN • ĐHBK – ĐHQG TP.HCM</span>
+    <h1>Chương III: Chủ nghĩa duy vật lịch sử</h1>
+    <p>Hình thái KT-XH, giai cấp – dân tộc, nhà nước, ý thức xã hội, vai trò quần chúng • Tổng cộng <strong>32 câu hỏi</strong> (Phần I LMS: 30 câu • Phần II Cô Trần Thị Hoa: 2 câu)</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="quiz">Làm Quiz (32 câu)</button>
+    <button class="tab-btn" data-tab="custom">Tự tạo Quiz (Dán đề kiểu Azota)</button>
+  </div>
+
+  <!-- TAB 1: QUIZ -->
+  <section id="tab-quiz">
+    <div class="controls">
+      <div class="ctrl-group">
+        <select id="filterPart" class="ctrl-select" title="Lọc phần">
+          <option value="all">Tất cả (32 câu)</option>
+          <option value="1">Phần I – LMS (30 câu)</option>
+          <option value="2">Phần II – Cô Hoa (2 câu)</option>
+        </select>
+        <select id="modeSelect" class="ctrl-select" title="Chế độ làm bài">
+          <option value="practice">Chế độ: Ôn tập (hiện đáp án ngay)</option>
+          <option value="exam">Chế độ: Thi thử (chấm khi nộp bài)</option>
+        </select>
+        <label class="toggle-chip"><input type="checkbox" id="shuffleQ"> Đảo câu</label>
+        <label class="toggle-chip"><input type="checkbox" id="shuffleOpt"> Đảo đáp án</label>
+        <button class="icon-btn" id="btnRestart">Làm mới</button>
+      </div>
+      <div class="timer-box">
+        <span id="timerDisplay">00:00</span>
+        <button id="btnPause" title="Tạm dừng / Tiếp tục">⏸</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressText">Đã trả lời: 0/32</span>
+        <span id="bestBadge"></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div id="quizActiveView" class="quiz-grid">
+      <div class="card">
+        <div class="q-head">
+          <div class="q-badges">
+            <span class="q-num" id="qNum">Câu 1</span>
+            <span class="q-part" id="qPartLabel">Phần I</span>
+          </div>
+          <button class="btn-flag" id="btnFlag">Đánh dấu</button>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsWrap"></div>
+        <div class="explain-box hidden" id="explainBox">
+          <div class="explain-title">Giải thích chi tiết</div>
+          <div id="explainText"></div>
+        </div>
+        <div class="q-footer">
+          <button class="btn" id="btnPrev">← Câu trước</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-success" id="btnSubmit">Nộp bài &amp; Xem kết quả</button>
+            <button class="btn btn-primary" id="btnNext">Câu tiếp →</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar-card">
+        <div class="sidebar-title">
+          <span>Bảng câu hỏi</span>
+          <span id="sidebarCount"></span>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+        <div class="legend">
+          <span><i style="background:var(--ok)"></i>Đúng</span>
+          <span><i style="background:var(--bad)"></i>Sai</span>
+          <span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>Đã chọn</span>
+          <span><i style="background:var(--warn)"></i>Đánh dấu</span>
+        </div>
+        <div class="shortcut-hint">
+          Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> chọn đáp án • <kbd>←</kbd>/<kbd>→</kbd> chuyển câu • <kbd>F</kbd> đánh dấu.
+        </div>
+        <p class="source-note">Nguồn: BTTN - Chương III (LMS).docx (30 câu LMS + 2 câu Cô Trần Thị Hoa: Câu 14 và Câu 15 gốc).</p>
+      </aside>
+    </div>
+
+    <div id="resultView" class="hidden"></div>
+  </section>
+
+  <!-- TAB 2: CUSTOM PARSER -->
+  <section id="tab-custom" class="hidden">
+    <div class="card">
+      <h2 style="font-size:18px;font-weight:800;margin-bottom:6px;">Tự tạo Quiz từ văn bản kiểu Azota</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">
+        Dán đề có dạng <code>Câu 1: ... A. ... *B. ... Lời giải: ...</code> (hoặc <code>Giải thích:</code> / khối <code>HƯỚNG DẪN GIẢI CHI TIẾT</code> ở cuối đề). Hệ thống tự tách riêng phần lời giải khỏi đáp án D, cho phép làm quiz trực tiếp hoặc copy 2 khối tách riêng để dán vào Azota.
+      </p>
+      <textarea id="customInput" class="code-area" placeholder="Ví dụ:&#10;Câu 1: Vấn đề cơ bản của triết học là mối quan hệ giữa:&#10;A. Tự nhiên và xã hội&#10;*B. Tư duy và tồn tại&#10;C. Vật chất và vận động&#10;D. Ý thức và ngôn ngữ&#10;Lời giải: Theo Ph. Ăngghen, vấn đề cơ bản lớn của mọi triết học là quan hệ giữa tư duy với tồn tại."></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-primary" id="btnParse">Phân tích &amp; Tách lời giải</button>
+        <button class="btn btn-success" id="btnPlayCustom">Làm Quiz từ đề này</button>
+        <button class="btn" id="btnLoadSample">Nạp đề mẫu Chương III</button>
+        <button class="btn" id="btnClearCustom">Xóa bộ đề tự tạo</button>
+      </div>
+      <div id="parseStatus" style="margin-top:10px;font-size:13px;font-weight:600;color:var(--accent);"></div>
+      <div class="two-col">
+        <div class="out-box">
+          <div class="out-box-head">
+            <span>Khối 1: Đề + *Đáp án (dán Azota)</span>
+            <button class="icon-btn" id="btnCopyPart1">Copy</button>
+          </div>
+          <pre id="outAzotaQ"></pre>
+        </div>
+        <div class="out-box">
+          <div class="out-box-head">
+            <span>Khối 2: Lời giải chi tiết tách riêng</span>
+            <button class="icon-btn" id="btnCopyPart2">Copy</button>
+          </div>
+          <pre id="outAzotaExp"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- AZOTA MODAL -->
+<div class="modal-backdrop" id="azotaModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 style="font-size:18px;font-weight:800;">Code chuẩn Azota – Chương III (32 câu)</h2>
+      <button class="icon-btn" id="btnCloseModal">Đóng ✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+      Đã tách riêng <strong>Khối Đề + *Đáp án</strong> (tránh dính lời giải vào câu D) và <strong>Khối Lời giải chi tiết</strong> để bạn dùng linh hoạt khi dán vào Azota hoặc lưu tài liệu.
+    </p>
+    <div class="two-col">
+      <div class="out-box">
+        <div class="out-box-head">
+          <span>Đề + *Đáp án đúng</span>
+          <button class="icon-btn" id="modalCopyQ">Copy</button>
+        </div>
+        <pre id="modalPreQ"></pre>
+      </div>
+      <div class="out-box">
+        <div class="out-box-head">
+          <span>Lời giải chi tiết</span>
+          <button class="icon-btn" id="modalCopyE">Copy</button>
+        </div>
+        <pre id="modalPreE"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT_QUESTIONS = [{"id": 1, "part": 1, "label": "Câu 1 (LMS)", "q": "Theo quan điểm của chủ nghĩa duy vật lịch sử, kết cấu của cơ sở hạ tầng là quan hệ sản xuất thống trị, quan hệ sản xuất tàn dư và", "options": ["quan hệ phân phối sản phẩm", "quan hệ sở hữu tư liệu sản xuất", "quan hệ sản xuất xã hội", "quan hệ sản xuất mầm mống"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Kết cấu cơ sở hạ tầng của một xã hội gồm: quan hệ sản xuất thống trị, quan hệ sản xuất tàn dư và quan hệ sản xuất mầm mống."}, {"id": 2, "part": 1, "label": "Câu 2 (LMS)", "q": "Triết học Mác – Lênin khẳng định: Trong bất kỳ xã hội nào, lực lượng đóng vai trò quyết định đối với sự phát triển của lịch sử xã hội là", "options": ["giai cấp thống trị", "lãnh tụ chính trị", "quần chúng nhân dân", "cá nhân kiệt xuất"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Quần chúng nhân dân là chủ thể sáng tạo chân chính, là lực lượng quyết định sự phát triển của lịch sử xã hội."}, {"id": 3, "part": 1, "label": "Câu 3 (LMS)", "q": "Chủ nghĩa duy vật lịch sử đã chỉ rõ một trong những phương thức cơ bản hình thành dân tộc là dân tộc được hình thành từ nhiều", "options": ["cộng đồng khác nhau trong một quốc gia", "tổ chức khác nhau trong một quốc gia", "bộ lạc khác nhau trong một quốc gia", "bộ tộc khác nhau trong một quốc gia"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Dân tộc có thể được hình thành từ một bộ tộc phát triển lên (như ở châu Âu) hoặc từ nhiều bộ tộc khác nhau trong một quốc gia thống nhất lại."}, {"id": 4, "part": 1, "label": "Câu 4 (LMS)", "q": "Chủ nghĩa duy vật lịch sử khẳng định: cơ sở tồn tại và phát triển của xã hội loài người là", "options": ["sáng tạo ra các giá trị tư tưởng, tinh thần", "sản xuất và tái sản xuất ra đời sống hiện thực", "chế tạo ra tư liệu sinh hoạt cho xã hội", "sản xuất ra tư liệu tiêu dùng cho xã hội"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Sản xuất vật chất (sản xuất và tái sản xuất ra đời sống hiện thực) là cơ sở của sự tồn tại và phát triển xã hội loài người."}, {"id": 5, "part": 1, "label": "Câu 5 (LMS)", "q": "Theo chủ nghĩa duy vật lịch sử: nguyên nhân trực tiếp dẫn đến cách mạng xã hội là do", "options": ["mâu thuẫn xã hội", "mâu thuẫn chính trị", "xung đột kinh tế", "đấu tranh giai cấp"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Nguyên nhân sâu xa của cách mạng xã hội là mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất; còn nguyên nhân trực tiếp là đấu tranh giai cấp."}, {"id": 6, "part": 1, "label": "Câu 6 (LMS)", "q": "Triết học Mác – Lênin khẳng định: tiêu chuẩn quan trọng nhất để phân biệt bản chất các chế độ xã hội khác nhau là", "options": ["lực lượng sản xuất", "kiến trúc thượng tầng", "quan hệ sản xuất", "cơ sở hạ tầng"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Quan hệ sản xuất là quan hệ kinh tế cơ bản, đóng vai trò tiêu chuẩn khách quan quan trọng nhất để phân biệt bản chất các chế độ xã hội khác nhau."}, {"id": 7, "part": 1, "label": "Câu 7 (LMS)", "q": "Theo quan điểm duy vật lịch sử: Dấu hiệu chủ yếu quy định địa vị kinh tế – xã hội của các giai cấp là các mối quan hệ kinh tế – vật chất giữa các tập đoàn người trong một", "options": ["tồn tại xã hội", "lực lượng sản xuất", "quan hệ sản xuất (hoặc trong phương thức sản xuất)", "kiến trúc thượng tầng"], "answer": 2, "explain": "Giữ nguyên ghi chú gốc trong phương án C: \"(hoặc trong phương thức sản xuất)\". Theo định nghĩa giai cấp của V.I. Lênin, địa vị kinh tế – xã hội của các giai cấp được quy định trước hết bởi quan hệ của họ đối với tư liệu sản xuất trong một hệ thống sản xuất xã hội nhất định."}, {"id": 8, "part": 1, "label": "Câu 8 (LMS)", "q": "Học thuyết hình thái kinh tế – xã hội của Mác đã giải quyết một cách khoa học về vấn đề phân loại các chế độ xã hội và", "options": ["phân kỳ lịch sử", "giai đoạn lịch sử", "phân chia giai cấp", "tiến trình lịch sử"], "answer": 0, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Học thuyết hình thái kinh tế – xã hội giải quyết một cách khoa học vấn đề phân loại các chế độ xã hội và phân kỳ lịch sử."}, {"id": 9, "part": 1, "label": "Câu 9 (LMS)", "q": "Theo chủ nghĩa duy vật lịch sử, công cụ nào được nhà nước sử dụng để nuôi dưỡng bộ máy chính quyền?", "options": ["Pháp luật", "Thuế khóa", "Khế ước", "Hiến pháp"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Nhà nước đặt ra hệ thống thuế khóa để nuôi dưỡng bộ máy cai trị và duy trì hoạt động của chính quyền."}, {"id": 10, "part": 1, "label": "Câu 10 (LMS)", "q": "Chủ nghĩa duy vật lịch sử khẳng định: tiêu chí quan trọng nhất để đánh giá trình độ phát triển của xã hội là", "options": ["thu nhập bình quân đầu người", "quy mô tổng sản phẩm quốc nội", "chỉ số phát triển con người", "năng suất lao động xã hội"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] V.I. Lênin khẳng định xét đến cùng, năng suất lao động xã hội là tiêu chí quan trọng nhất quyết định sự thắng lợi của trật tự xã hội mới và đánh giá trình độ phát triển của xã hội."}, {"id": 11, "part": 1, "label": "Câu 11 (LMS)", "q": "Triết học Mác – Lênin cho rằng: sự hình thành dân tộc ở châu Á không gắn liền với sự phát triển của", "options": ["xã hội phong kiến", "chủ nghĩa xã hội", "chiếm hữu nô lệ", "chủ nghĩa tư bản (chỉ gắn với sự hình thành dân tộc ở châu Âu)"], "answer": 3, "explain": "Giữ nguyên ghi chú gốc trong phương án D: \"(chỉ gắn với sự hình thành dân tộc ở châu Âu)\". Ở châu Âu, dân tộc hình thành gắn với sự ra đời và phát triển của chủ nghĩa tư bản; còn ở châu Á (phương Đông) thường hình thành sớm hơn do yêu cầu trị thủy và chống giặc ngoại xâm."}, {"id": 12, "part": 1, "label": "Câu 12 (LMS)", "q": "Lênin cho rằng nhà nước ra đời khi những mâu thuẫn giai cấp không thể điều hòa được. Điều đó có nghĩa là ông muốn nhấn mạnh đến", "options": ["hoạt động của nhà nước", "bản chất của nhà nước", "quản lý của nhà nước", "vai trò của nhà nước"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Luận điểm của V.I. Lênin nhấn mạnh bản chất giai cấp của nhà nước: nhà nước là công cụ thống trị của giai cấp thống trị khi mâu thuẫn giai cấp không thể điều hòa."}, {"id": 13, "part": 1, "label": "Câu 13 (LMS)", "q": "Triết học Mác – Lênin khẳng định điều kiện tiên quyết, cần thiết và chủ yếu quyết định sự hình thành và phát triển của con người cả về phương diện sinh vật và phương diện xã hội là", "options": ["suy nghĩ", "nhận thức", "giao tiếp", "lao động"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Lao động là điều kiện tiên quyết, cần thiết và chủ yếu quyết định sự hình thành và phát triển của con người trên cả hai phương diện sinh học và xã hội."}, {"id": 14, "part": 1, "label": "Câu 14 (LMS)", "q": "Theo các nhà triết học duy vật lịch sử, trong mối quan hệ giữa tồn tại xã hội và ý thức xã hội, ý thức xã hội thường lạc hậu hơn so với tồn tại xã hội là do", "options": ["năng lực phản ánh của tâm lý xã hội", "tính kế thừa của hình thái ý thức xã hội", "tính vượt trước của hình thái ý thức cá nhân", "sức mạnh của thói quen, tập quán, truyền thống"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Một trong những nguyên nhân trực tiếp khiến ý thức xã hội thường lạc hậu hơn tồn tại xã hội là sức mạnh của thói quen, tập quán, truyền thống và tính bảo thủ của một số hình thái ý thức xã hội."}, {"id": 15, "part": 1, "label": "Câu 15 (LMS)", "q": "Trong các yếu tố cơ bản của tồn tại xã hội: yếu tố tạo thành toàn bộ sinh hoạt vật chất của xã hội là", "options": ["điều kiện tự nhiên xã hội", "dân số và kết cấu dân số", "phương thức sản xuất vật chất", "tài nguyên thiên nhiên"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Tồn tại xã hội gồm 3 yếu tố cơ bản (phương thức sản xuất vật chất, điều kiện tự nhiên/địa lý, dân số), trong đó phương thức sản xuất vật chất là yếu tố cơ bản và quyết định nhất."}, {"id": 16, "part": 1, "label": "Câu 16 (LMS)", "q": "Theo quan điểm của chủ nghĩa duy vật lịch sử, ở bất kỳ giai đoạn lịch sử nào, hình thái kinh tế - xã hội đều bao gồm 03 bộ phận cơ bản là lực lượng sản xuất, quan hệ sản xuất và", "options": ["cơ sở hạ tầng", "kết cấu hạ tầng", "hạ tầng cơ sở", "kiến trúc thượng tầng"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Ba yếu tố cơ bản cấu thành hình thái kinh tế – xã hội gồm: lực lượng sản xuất, quan hệ sản xuất (tạo thành cơ sở hạ tầng) và kiến trúc thượng tầng."}, {"id": 17, "part": 1, "label": "Câu 17 (LMS)", "q": "Trong mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng, nhiệm vụ bảo vệ duy trì, củng cố lợi ích kinh tế của giai cấp thống trị xã hội là của", "options": ["cơ sở hạ tầng", "lực lượng sản xuất", "kiến trúc thượng tầng", "quan hệ sản xuất"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Vai trò tác động trở lại của kiến trúc thượng tầng đối với cơ sở hạ tầng là bảo vệ, duy trì, củng cố cơ sở hạ tầng đã sinh ra nó (tức bảo vệ lợi ích kinh tế của giai cấp thống trị)."}, {"id": 18, "part": 1, "label": "Câu 18 (LMS)", "q": "Về tính tất yếu của sự ra đời và tồn tại của nhà nước, chủ nghĩa Mác – Lênin cho rằng: nhà nước “tự tiêu vong” khi", "options": ["nhà nước vô sản đã hoàn thành chức năng của mình", "thiết lập chế độ xã hội tồn tại trong một trật tự mới", "chủ nghĩa tư bản hoàn thành sứ mệnh lịch sử của mình", "nền kinh tế xã hội phát triển đến trình độ cao nhất => giai đoạn cao"], "answer": 3, "explain": "Giữ nguyên ghi chú gốc ở phương án D: \"=> giai đoạn cao\". Khi xã hội phát triển đến giai đoạn cao của hình thái kinh tế – xã hội cộng sản chủ nghĩa, giai cấp không còn thì nhà nước sẽ “tự tiêu vong”."}, {"id": 19, "part": 1, "label": "Câu 19 (LMS)", "q": "Theo chủ nghĩa duy vật lịch sử: những tri thức, những quan niệm của con người hình thành một cách trực tiếp trong các hoạt động hằng ngày được gọi là", "options": ["hệ tư tưởng xã hội", "kinh nghiệm, tâm lý xã hội", "ý thức xã hội thông thường", "ý thức lý luận khoa học"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Ý thức xã hội thông thường (ý thức thường ngày) là những tri thức, quan niệm được hình thành trực tiếp trong hoạt động thực tiễn hằng ngày, chưa được hệ thống hóa, khái quát hóa."}, {"id": 20, "part": 1, "label": "Câu 20 (LMS)", "q": "Khi nghiên cứu về lực lượng sản xuất hiện đại, các nhà triết học duy vật cho rằng: yếu tố có khả năng vượt trước và thâm nhập vào tất cả các yếu tố của sản xuất chính là", "options": ["kỹ nghệ", "khoa học", "công nghệ", "kỹ thuật"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Trong điều kiện hiện đại, khoa học trở thành lực lượng sản xuất trực tiếp, có khả năng đi trước, vượt trước và thâm nhập vào mọi yếu tố của sản xuất."}, {"id": 21, "part": 1, "label": "Câu 21 (LMS)", "q": "Trong quá trình sản xuất và tái sản xuất ra đời sống hiện thực, ngoài phương diện sản xuất vật chất và sản xuất tinh thần thì sản xuất xã hội còn bao gồm hình thức nào?", "options": ["Sáng tạo ra các giá trị văn hoá", "Sản xuất ra tư liệu sinh hoạt", "Sản xuất ra bản thân con người", "Chế tạo ra công cụ lao động"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Sản xuất xã hội bao gồm 3 phương diện: sản xuất vật chất, sản xuất tinh thần và sản xuất ra bản thân con người."}, {"id": 22, "part": 1, "label": "Câu 22 (LMS)", "q": "Theo triết học Mác – Lênin, ý thức xã hội bao gồm những yếu tố cơ bản là", "options": ["tâm lý xã hội và hệ tư tưởng xã hội", "tâm lý xã hội và ý thức chính trị", "ý thức cá nhân và ý thức pháp quyền", "ý thức pháp quyền và hệ tư tưởng xã hội"], "answer": 0, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Xét về trình độ phản ánh, kết cấu của ý thức xã hội gồm hai bộ phận cơ bản là tâm lý xã hội và hệ tư tưởng xã hội."}, {"id": 23, "part": 1, "label": "Câu 23 (LMS)", "q": "Chủ nghĩa duy vật lịch sử cho rằng: nếu tuyệt đối vai trò của lãnh tụ sẽ dẫn đến", "options": ["ảo tưởng sức mạnh của dân", "đề cao vai trò của dân", "tệ sùng bái cá nhân", "thần thánh hoá cá nhân => lãnh tụ"], "answer": 2, "explain": "Giữ nguyên ghi chú gốc ở phương án D: \"=> lãnh tụ\". Tuyệt đối hóa vai trò của lãnh tụ, hạ thấp quần chúng nhân dân sẽ dẫn đến tệ sùng bái cá nhân (đáp án C)."}, {"id": 24, "part": 1, "label": "Câu 24 (LMS)", "q": "Theo chủ nghĩa duy vật lịch sử: cơ sở hạ tầng quyết định kiến trúc thượng tầng. Điều đó có nghĩa là", "options": ["quan hệ tinh thần quyết định quan hệ vật chất", "quan hệ chính trị quyết định quan hệ kinh tế", "quan hệ xã hội quyết định quan hệ kinh tế", "quan hệ vật chất quyết định quan hệ tinh thần"], "answer": 3, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Thực chất quy luật cơ sở hạ tầng quyết định kiến trúc thượng tầng là biểu hiện của mối quan hệ quan hệ vật chất (kinh tế) quyết định quan hệ tinh thần (chính trị, pháp luật, tư tưởng)."}, {"id": 25, "part": 1, "label": "Câu 25 (LMS)", "q": "Theo Mác: toàn bộ kiến trúc thượng tầng đồ sộ cũng bị đảo lộn, biến đổi khi", "options": ["quan hệ xã hội mới ra đời", "cơ sở kinh tế thay đổi", "lực lượng sản xuất phát triển", "quan hệ sản xuất biến đổi"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] C. Mác khẳng định: “Cơ sở kinh tế thay đổi thì toàn bộ cái kiến trúc thượng tầng đồ sộ cũng bị đảo lộn ít nhiều nhanh chóng”."}, {"id": 26, "part": 1, "label": "Câu 26 (LMS)", "q": "Luận điểm của Mác đã khẳng định: “Sự phát triển của những hình thái kinh tế - xã hội là một quá trình lịch sử - tự nhiên”, điều này có nghĩa là các giai đoạn phát triển của xã hội đều tuân theo", "options": ["quy luật khách quan của xã hội", "quy luật chuyển hoá của sự vật", "quy luật phát triển của giới tự nhiên", "quy luật chủ quan của con người"], "answer": 0, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Sự vận động, phát triển thay thế nhau của các hình thái kinh tế – xã hội diễn ra theo những quy luật khách quan vốn có của xã hội, không phụ thuộc vào ý muốn chủ quan."}, {"id": 27, "part": 1, "label": "Câu 27 (LMS)", "q": "Theo triết học Mác – Lênin, lịch sử xã hội loài người là một tiến trình nối tiếp nhau của các", "options": ["giai đoạn phát triển của xã hội", "hình thái kinh tế - xã hội", "mô hình kinh tế xã hội", "hình thái ý thức xã hội"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Tiến trình lịch sử xã hội loài người là lịch sử thay thế, nối tiếp nhau của các hình thái kinh tế – xã hội từ thấp đến cao."}, {"id": 28, "part": 1, "label": "Câu 28 (LMS)", "q": "Chủ nghĩa duy vật lịch sử khẳng định: nguyên nhân trực tiếp dẫn đến sự ra đời giai cấp là do", "options": ["xuất hiện chế độ sở hữu tư nhân về tư liệu sản xuất", "phân hoá giữa giàu và nghèo sâu sắc trong xã hội", "chênh lệch khả năng kinh tế giữa các tập đoàn người", "phát triển sản xuất làm xuất hiện “của dư” tương đối"], "answer": 0, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Nguyên nhân sâu xa của sự ra đời giai cấp là sự phát triển của lực lượng sản xuất (xuất hiện “của dư” tương đối); nguyên nhân trực tiếp là sự xuất hiện chế độ sở hữu tư nhân về tư liệu sản xuất."}, {"id": 29, "part": 1, "label": "Câu 29 (LMS)", "q": "Trong các kết cấu của ý thức xã hội, yếu tố nào nảy sinh từ tồn tại xã hội và phản ánh tồn tại xã hội ở những giai đoạn phát triển nhất định?", "options": ["Tâm lý cá nhân", "Tâm lý xã hội", "Tư tưởng đạo đức", "Học thuyết xã hội"], "answer": 1, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Tâm lý xã hội (gồm tình cảm, ước muốn, thói quen, tập quán…) là yếu tố nảy sinh trực tiếp từ tồn tại xã hội và phản ánh tồn tại xã hội ở những giai đoạn phát triển nhất định."}, {"id": 30, "part": 1, "label": "Câu 30 (LMS)", "q": "Trong thời trung cổ ở phương Tây, quyền lực nhà nước bị phân tán bởi nhiều thế lực phong kiến cát cứ ở các địa phương khác nhau, là biểu hiện của hình thức", "options": ["chế độ quân chủ lập hiến", "chế độ cộng hòa đại nghị", "nhà nước phong kiến phân quyền", "nhà nước phong kiến tập quyền"], "answer": 2, "explain": "[Chưa có giải thích trong tài liệu gốc – đối chiếu giáo trình] Nhà nước phong kiến phân quyền là hình thức quyền lực bị phân tán cho nhiều lãnh chúa/thế lực phong kiến cát cứ ở địa phương."}, {"id": 31, "part": 2, "label": "Phần II – Câu 14 gốc", "q": "Khi nghiên cứu về các quy luật xã hội trong thời kỳ quá độ lên chủ nghĩa xã hội, các nhà mác-xít cho rằng: sự phù hợp giữa quan hệ sản xuất và trình độ phát triển của lực lượng sản xuất đòi hỏi tất yếu phải thiết lập:", "options": ["chế độ công hữu về tư liệu sản xuất.", "chế độ tư hữu tuyệt đối về tư liệu sản xuất.", "chế độ phân phối bình quân hoàn toàn.", "nền kinh tế tự cung tự cấp khép kín."], "answer": 0, "explain": "Nguyên văn Phần II – Câu 14 (3 phương án nhiễu được bổ sung để tạo quiz trắc nghiệm): \"Khi nghiên cứu về các quy luật xã hội trong thời kỳ quá độ lên chủ nghĩa xã hội, các nhà mác-xít cho rằng: sự phù hợp giữa quan hệ sản xuất và trình độ phát triển của lực lượng sản xuất đòi hỏi tất yếu phải thiết lập chế độ công hữu về tư liệu sản xuất.\""}, {"id": 32, "part": 2, "label": "Phần II – Câu 15 gốc", "q": "Từ quan điểm của chủ nghĩa duy vật lịch sử, Đảng Cộng Sản Việt Nam đã vận dụng quy luật cơ bản nào khi chủ trương thực hiện nhất quán cơ cấu kinh tế nhiều thành phần theo định hướng xã hội chủ nghĩa?", "options": ["Quy luật đấu tranh giai cấp dẫn đến cách mạng xã hội.", "Quy luật tồn tại xã hội quyết định ý thức xã hội.", "Quy luật quan hệ sản xuất phù hợp với trình độ của lực lượng sản xuất.", "Quy luật cơ sở hạ tầng quyết định kiến trúc thượng tầng."], "answer": 2, "explain": "Nguyên văn Phần II – Câu 15 (giữ nguyên ghi chú `=>`, bổ sung 3 phương án nhiễu): \"Quy luật quan hệ sản xuất phù hợp với trình độ của lực lượng sản xuất.\""}];
+const STORAGE_BEST = "triet_mln_chuong3_best";
+const STORAGE_CUSTOM = "triet_mln_chuong3_custom";
+const LETTERS = ['A','B','C','D'];
+
+let state = {
+  source: DEFAULT_QUESTIONS,
+  isCustom: false,
+  deck: [],
+  idx: 0,
+  answers: {},   // deckPos -> chosen option display index
+  flags: new Set(),
+  submitted: false,
+  mode: 'practice',
+  part: 'all',
+  shuffleQ: false,
+  shuffleOpt: false,
+  seconds: 0,
+  paused: false,
+  timerId: null
+};
+
+const $ = id => document.getElementById(id);
+
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tid);
+  showToast._tid = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function copyText(txt, label) {
+  if (!txt) return showToast('Chưa có nội dung để copy');
+  navigator.clipboard.writeText(txt).then(() => showToast('Đã copy ' + label))
+    .catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('Đã copy ' + label);
+    });
+}
+
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${m}:${sec}`;
+}
+
+function startTimer(reset = true) {
+  if (reset) state.seconds = 0;
+  clearInterval(state.timerId);
+  $('timerDisplay').textContent = formatTime(state.seconds);
+  state.timerId = setInterval(() => {
+    if (!state.paused && !state.submitted) {
+      state.seconds++;
+      $('timerDisplay').textContent = formatTime(state.seconds);
+    }
+  }, 1000);
+}
+
+function buildDeck(subsetOverride = null) {
+  let items = subsetOverride ? subsetOverride : state.source.filter(q => {
+    if (state.isCustom || state.part === 'all') return true;
+    return String(q.part) === state.part;
+  });
+  if (state.shuffleQ && !subsetOverride) items = shuffleArr(items);
+  state.deck = items.map(q => {
+    let idxs = [0, 1, 2, 3];
+    if (state.shuffleOpt) idxs = shuffleArr(idxs);
+    return {
+      orig: q,
+      options: idxs.map(i => q.options[i]),
+      correctIdx: idxs.indexOf(q.answer)
+    };
+  });
+  state.idx = 0;
+  state.answers = {};
+  state.flags = new Set();
+  state.submitted = false;
+  state.paused = false;
+  $('btnPause').textContent = '⏸';
+  $('resultView').classList.add('hidden');
+  $('quizActiveView').classList.remove('hidden');
+  startTimer(true);
+  render();
+}
+
+function updateBestBadge() {
+  try {
+    const raw = localStorage.getItem(STORAGE_BEST);
+    if (!raw) { $('bestBadge').textContent = ''; return; }
+    const b = JSON.parse(raw);
+    $('bestBadge').textContent = `Điểm cao nhất: ${b.score10}/10 (${b.correct}/${b.total} câu)`;
+  } catch (e) { $('bestBadge').textContent = ''; }
+}
+
+function render() {
+  const total = state.deck.length;
+  if (!total) {
+    $('qText').textContent = 'Không có câu hỏi nào trong bộ lọc hiện tại.';
+    $('optionsWrap').innerHTML = '';
+    $('navGrid').innerHTML = '';
+    return;
+  }
+  const item = state.deck[state.idx];
+  const answeredCount = Object.keys(state.answers).length;
+  $('progressText').textContent = `Đã trả lời: ${answeredCount}/${total}${state.isCustom ? ' (Đề tự tạo)' : ''}`;
+  $('progressFill').style.width = `${Math.round(answeredCount / total * 100)}%`;
+  $('sidebarCount').textContent = `${state.idx + 1}/${total}`;
+
+  $('qNum').textContent = `Câu ${state.idx + 1}`;
+  $('qPartLabel').textContent = state.isCustom ? 'Tự tạo' : item.orig.label;
+  $('qText').textContent = item.orig.q;
+
+  const isFlagged = state.flags.has(state.idx);
+  $('btnFlag').classList.toggle('flagged', isFlagged);
+  $('btnFlag').textContent = isFlagged ? '★ Đã đánh dấu' : '☆ Đánh dấu';
+
+  const chosen = state.answers[state.idx];
+  const reveal = (state.mode === 'practice' && chosen !== undefined) || state.submitted;
+
+  const wrap = $('optionsWrap');
+  wrap.innerHTML = '';
+  item.options.forEach((optText, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    if (reveal) {
+      if (oi === item.correctIdx) btn.classList.add('correct');
+      else if (oi === chosen && chosen !== item.correctIdx) btn.classList.add('wrong');
+      btn.disabled = true;
+    } else if (oi === chosen) {
+      btn.classList.add('selected');
+    }
+    const ltr = document.createElement('span');
+    ltr.className = 'letter';
+    ltr.textContent = LETTERS[oi];
+    const tx = document.createElement('span');
+    tx.textContent = optText;
+    btn.appendChild(ltr); btn.appendChild(tx);
+    btn.addEventListener('click', () => selectOption(oi));
+    wrap.appendChild(btn);
+  });
+
+  if (reveal && item.orig.explain) {
+    $('explainText').textContent = item.orig.explain;
+    $('explainBox').classList.remove('hidden');
+  } else {
+    $('explainBox').classList.add('hidden');
+  }
+
+  $('btnPrev').disabled = state.idx === 0;
+  $('btnNext').disabled = state.idx === total - 1;
+
+  // Sidebar grid
+  const grid = $('navGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const b = document.createElement('button');
+    b.className = 'nav-dot';
+    b.textContent = i + 1;
+    if (i === state.idx) b.classList.add('current');
+    if (state.flags.has(i)) b.classList.add('flagged');
+    const a = state.answers[i];
+    if (a !== undefined) {
+      if (state.mode === 'practice' || state.submitted) {
+        b.classList.add(a === state.deck[i].correctIdx ? 'correct' : 'wrong');
+      } else {
+        b.classList.add('answered');
+      }
+    }
+    b.addEventListener('click', () => { state.idx = i; render(); });
+    grid.appendChild(b);
+  }
+}
+
+function selectOption(oi) {
+  if (state.submitted) return;
+  if (state.mode === 'practice' && state.answers[state.idx] !== undefined) return;
+  state.answers[state.idx] = oi;
+  render();
+}
+
+function submitQuiz() {
+  if (!state.deck.length) return;
+  const total = state.deck.length;
+  const unanswered = total - Object.keys(state.answers).length;
+  if (unanswered > 0 && !confirm(`Còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài?`)) return;
+
+  state.submitted = true;
+  clearInterval(state.timerId);
+
+  let correct = 0, wrong = 0, skip = 0;
+  const wrongOrig = [];
+  state.deck.forEach((item, i) => {
+    const a = state.answers[i];
+    if (a === undefined) { skip++; wrongOrig.push(item.orig); }
+    else if (a === item.correctIdx) correct++;
+    else { wrong++; wrongOrig.push(item.orig); }
+  });
+  const score10 = ((correct / total) * 10).toFixed(2);
+  const pct = Math.round((correct / total) * 100);
+
+  if (!state.isCustom && state.part === 'all') {
+    try {
+      const prev = JSON.parse(localStorage.getItem(STORAGE_BEST) || 'null');
+      if (!prev || parseFloat(score10) >= parseFloat(prev.score10)) {
+        localStorage.setItem(STORAGE_BEST, JSON.stringify({
+          score10, correct, total, pct, time: state.seconds, date: new Date().toLocaleDateString('vi-VN')
+        }));
+      }
+    } catch (e) {}
+    updateBestBadge();
+  }
+
+  $('quizActiveView').classList.add('hidden');
+  const rv = $('resultView');
+  rv.classList.remove('hidden');
+
+  let reviewHtml = '';
+  state.deck.forEach((item, i) => {
+    const a = state.answers[i];
+    const cls = a === undefined ? 'skip' : (a === item.correctIdx ? 'ok' : 'bad');
+    const statusTxt = a === undefined ? 'Chưa chọn' : (a === item.correctIdx ? 'Đúng' : 'Sai');
+    const userTxt = a === undefined ? '—' : `${LETTERS[a]}. ${escapeHtml(item.options[a])}`;
+    const rightTxt = `${LETTERS[item.correctIdx]}. ${escapeHtml(item.options[item.correctIdx])}`;
+    reviewHtml += `
+      <div class="review-item ${cls}">
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:13px;font-weight:700;">
+          <span>Câu ${i + 1} • ${escapeHtml(state.isCustom ? 'Tự tạo' : item.orig.label)}</span>
+          <span style="color:${cls==='ok'?'var(--ok)':cls==='bad'?'var(--bad)':'var(--warn)'}">${statusTxt}</span>
+        </div>
+        <div style="font-weight:700;margin-bottom:8px;">${escapeHtml(item.orig.q)}</div>
+        <div style="font-size:13.5px;margin-bottom:4px;">Bạn chọn: <strong>${userTxt}</strong></div>
+        <div style="font-size:13.5px;color:var(--ok);margin-bottom:${item.orig.explain?'8px':'0'};">Đáp án đúng: <strong>${rightTxt}</strong></div>
+        ${item.orig.explain ? `<div style="font-size:13px;color:var(--muted);background:var(--bg);padding:10px 12px;border-radius:9px;white-space:pre-wrap;">${escapeHtml(item.orig.explain)}</div>` : ''}
+      </div>`;
+  });
+
+  rv.innerHTML = `
+    <div class="card">
+      <div class="result-hero">
+        <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px;">KẾT QUẢ BÀI LÀM</div>
+        <div class="score-big">${score10} / 10</div>
+        <div style="font-size:15px;font-weight:600;margin-top:6px;">Đạt ${pct}% • Thời gian: ${formatTime(state.seconds)}</div>
+        <div class="stats-row">
+          <div class="stat-box"><strong style="color:var(--ok)">${correct}</strong><span>Đúng</span></div>
+          <div class="stat-box"><strong style="color:var(--bad)">${wrong}</strong><span>Sai</span></div>
+          <div class="stat-box"><strong style="color:var(--warn)">${skip}</strong><span>Bỏ qua</span></div>
+          <div class="stat-box"><strong>${total}</strong><span>Tổng số</span></div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn btn-primary" id="btnRetryAll">Làm lại toàn bộ</button>
+          ${wrongOrig.length ? `<button class="btn btn-success" id="btnRetryWrong">Ôn lại ${wrongOrig.length} câu chưa đúng</button>` : ''}
+          <button class="btn" id="btnBackQuiz">Xem lại từng câu</button>
+        </div>
+      </div>
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">Chi tiết bài làm &amp; lời giải</h3>
+      ${reviewHtml}
+    </div>
+  `;
+  $('btnRetryAll').onclick = () => buildDeck();
+  if (wrongOrig.length) $('btnRetryWrong').onclick = () => buildDeck(wrongOrig);
+  $('btnBackQuiz').onclick = () => {
+    rv.classList.add('hidden');
+    $('quizActiveView').classList.remove('hidden');
+    render();
+  };
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// Build Azota split text
+function buildAzotaBlocks(list) {
+  const qLines = [];
+  const eLines = [];
+  list.forEach((q, idx) => {
+    const num = idx + 1;
+    qLines.push(`Câu ${num}: ${q.q}`);
+    q.options.forEach((op, oi) => {
+      const star = oi === q.answer ? '*' : '';
+      qLines.push(`${star}${LETTERS[oi]}. ${op}`);
+    });
+    qLines.push('');
+    eLines.push(`Câu ${num} (${LETTERS[q.answer]}): ${(q.explain || '').replace(/\n+/g, ' ').trim()}`);
+  });
+  return { qText: qLines.join('\n').trim(), eText: eLines.join('\n\n').trim() };
+}
+
+// Azota Parser
+function parseAzotaText(raw) {
+  let text = raw.replace(/\r\n/g, '\n').trim();
+  const detailMap = {};
+  const tailMatch = text.search(/(?:^|\n)\s*(?:HƯỚNG DẪN GIẢI CHI TIẾT|ĐÁP ÁN VÀ LỜI GIẢI|BẢNG ĐÁP ÁN)/i);
+  if (tailMatch > 0) {
+    const tail = text.slice(tailMatch);
+    text = text.slice(0, tailMatch);
+    const tailBlocks = tail.split(/(?=^\s*Câu\s+\d+\s*[:.)])/im);
+    tailBlocks.forEach(b => {
+      const m = b.match(/^\s*Câu\s+(\d+)\s*[:.)]\s*([\s\S]*)/i);
+      if (m) detailMap[m[1]] = m[2].trim();
+    });
+  }
+  const blocks = text.split(/(?=^\s*Câu\s+\d+\s*[:.)])/im).filter(b => /^\s*Câu\s+\d+/i.test(b));
+  const parsed = [];
+  blocks.forEach((block, bi) => {
+    const headMatch = block.match(/^\s*Câu\s+(\d+)\s*[:.)]\s*([\s\S]*)/i);
+    if (!headMatch) return;
+    const numKey = headMatch[1];
+    let body = headMatch[2].trim();
+    let explain = '';
+    const expIdx = body.search(/(?:^|\n)\s*(?:Lời\s*giải|Giải\s*thích|Hướng\s*dẫn\s*giải|HDG)\s*[:.]/i);
+    if (expIdx >= 0) {
+      explain = body.slice(expIdx).replace(/^\s*(?:Lời\s*giải|Giải\s*thích|Hướng\s*dẫn\s*giải|HDG)\s*[:.]\s*/i, '').trim();
+      body = body.slice(0, expIdx).trim();
+    } else if (detailMap[numKey]) {
+      explain = detailMap[numKey];
+    }
+    const optRegex = /(?:^|\n)\s*(\*?)\s*([A-D])\s*[.)]\s*([\s\S]*?)(?=(?:\n\s*\*?\s*[A-D]\s*[.)])|$)/g;
+    const opts = [];
+    let ans = 0;
+    let firstOptPos = -1;
+    let m;
+    while ((m = optRegex.exec(body)) !== null) {
+      if (firstOptPos === -1) firstOptPos = m.index;
+      if (m[1] === '*') ans = opts.length;
+      opts.push(m[3].replace(/\s+/g, ' ').trim());
+    }
+    if (opts.length === 4 && firstOptPos > 0) {
+      const qText = body.slice(0, firstOptPos).replace(/\s+/g, ' ').trim();
+      parsed.push({ id: bi + 1, part: 1, label: `Câu ${bi + 1}`, q: qText, options: opts, answer: ans, explain });
+    }
+  });
+  return parsed;
+}
+
+// Events
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.tab;
+    $('tab-quiz').classList.toggle('hidden', tab !== 'quiz');
+    $('tab-custom').classList.toggle('hidden', tab !== 'custom');
+  });
+});
+
+$('filterPart').addEventListener('change', e => {
+  state.isCustom = false;
+  state.source = DEFAULT_QUESTIONS;
+  state.part = e.target.value;
+  buildDeck();
+});
+$('modeSelect').addEventListener('change', e => {
+  state.mode = e.target.value;
+  render();
+});
+$('shuffleQ').addEventListener('change', e => { state.shuffleQ = e.target.checked; buildDeck(); });
+$('shuffleOpt').addEventListener('change', e => { state.shuffleOpt = e.target.checked; buildDeck(); });
+$('btnRestart').addEventListener('click', () => buildDeck());
+$('btnPrev').addEventListener('click', () => { if (state.idx > 0) { state.idx--; render(); } });
+$('btnNext').addEventListener('click', () => { if (state.idx < state.deck.length - 1) { state.idx++; render(); } });
+$('btnFlag').addEventListener('click', () => {
+  if (state.flags.has(state.idx)) state.flags.delete(state.idx); else state.flags.add(state.idx);
+  render();
+});
+$('btnSubmit').addEventListener('click', submitQuiz);
+$('btnPause').addEventListener('click', () => {
+  state.paused = !state.paused;
+  $('btnPause').textContent = state.paused ? '▶' : '⏸';
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if ($('tab-quiz').classList.contains('hidden') || !$('resultView').classList.contains('hidden')) return;
+  if ($('azotaModal').classList.contains('open')) {
+    if (e.key === 'Escape') $('azotaModal').classList.remove('open');
+    return;
+  }
+  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (['1','2','3','4'].includes(k)) selectOption(Number(k) - 1);
+  else if (['a','b','c','d'].includes(k)) selectOption(LETTERS.indexOf(k.toUpperCase()));
+  else if (e.key === 'ArrowRight' && state.idx < state.deck.length - 1) { state.idx++; render(); }
+  else if (e.key === 'ArrowLeft' && state.idx > 0) { state.idx--; render(); }
+  else if (k === 'f') {
+    if (state.flags.has(state.idx)) state.flags.delete(state.idx); else state.flags.add(state.idx);
+    render();
+  }
+});
+
+// Theme toggle
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  $('btnTheme').textContent = t === 'dark' ? 'Giao diện sáng' : 'Giao diện tối';
+  localStorage.setItem('triet_mln_theme', t);
+}
+$('btnTheme').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+applyTheme(localStorage.getItem('triet_mln_theme') || 'light');
+
+// Azota Modal
+$('btnAzotaModal').addEventListener('click', () => {
+  const { qText, eText } = buildAzotaBlocks(DEFAULT_QUESTIONS);
+  $('modalPreQ').textContent = qText;
+  $('modalPreE').textContent = eText;
+  $('azotaModal').classList.add('open');
+});
+$('btnCloseModal').addEventListener('click', () => $('azotaModal').classList.remove('open'));
+$('azotaModal').addEventListener('click', e => { if (e.target === $('azotaModal')) $('azotaModal').classList.remove('open'); });
+$('modalCopyQ').addEventListener('click', () => copyText($('modalPreQ').textContent, 'Khối Đề + *Đáp án'));
+$('modalCopyE').addEventListener('click', () => copyText($('modalPreE').textContent, 'Khối Lời giải chi tiết'));
+
+// Custom Parser Events
+let customParsed = [];
+try {
+  const saved = localStorage.getItem(STORAGE_CUSTOM);
+  if (saved) {
+    customParsed = JSON.parse(saved);
+    if (customParsed.length) {
+      const b = buildAzotaBlocks(customParsed);
+      $('outAzotaQ').textContent = b.qText;
+      $('outAzotaExp').textContent = b.eText;
+      $('parseStatus').textContent = `Đang lưu bộ đề tự tạo gồm ${customParsed.length} câu trong trình duyệt.`;
+    }
+  }
+} catch (e) {}
+
+$('btnParse').addEventListener('click', () => {
+  const res = parseAzotaText($('customInput').value);
+  if (!res.length) {
+    $('parseStatus').textContent = 'Không tìm thấy câu hỏi hợp lệ. Kiểm tra lại định dạng "Câu 1: ... A. ... *B. ...".';
+    return;
+  }
+  customParsed = res;
+  localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(res));
+  const b = buildAzotaBlocks(res);
+  $('outAzotaQ').textContent = b.qText;
+  $('outAzotaExp').textContent = b.eText;
+  $('parseStatus').textContent = `Đã tách thành công ${res.length} câu hỏi (đã tách riêng lời giải khỏi đáp án D)!`;
+  showToast(`Đã tách ${res.length} câu hỏi`);
+});
+$('btnPlayCustom').addEventListener('click', () => {
+  if (!customParsed.length) return showToast('Hãy dán đề và bấm Phân tích trước!');
+  state.isCustom = true;
+  state.source = customParsed;
+  buildDeck();
+  document.querySelector('.tab-btn[data-tab="quiz"]').click();
+});
+$('btnLoadSample').addEventListener('click', () => {
+  const sample = DEFAULT_QUESTIONS.slice(0, 5);
+  const lines = sample.map((q, i) =>
+    `Câu ${i+1}: ${q.q}\n` +
+    q.options.map((op, oi) => `${oi===q.answer?'*':''}${LETTERS[oi]}. ${op}`).join('\n') +
+    `\nLời giải: ${(q.explain||'').replace(/\n+/g,' ')}`
+  ).join('\n\n');
+  $('customInput').value = lines;
+  showToast('Đã nạp 5 câu mẫu');
+});
+$('btnClearCustom').addEventListener('click', () => {
+  customParsed = [];
+  localStorage.removeItem(STORAGE_CUSTOM);
+  $('customInput').value = '';
+  $('outAzotaQ').textContent = '';
+  $('outAzotaExp').textContent = '';
+  $('parseStatus').textContent = 'Đã xóa bộ đề tự tạo.';
+});
+$('btnCopyPart1').addEventListener('click', () => copyText($('outAzotaQ').textContent, 'Khối 1 (Đề + *Đáp án)'));
+$('btnCopyPart2').addEventListener('click', () => copyText($('outAzotaExp').textContent, 'Khối 2 (Lời giải chi tiết)'));
+
+// Init
+updateBestBadge();
+buildDeck();
+</script>
+</body>
+</html>

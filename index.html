@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Tập Triết Học Mác – Lênin | 3 Chương (115 Câu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --card: #131c31; --text: #f1f5f9; --muted: #94a3b8; --border: #26324d;
+    --shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 60px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; }
+  .brand { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg,#2563eb,#0f766e,#4338ca); }
+  .theme-btn {
+    cursor: pointer; padding: 7px 13px; border-radius: 10px; font-weight: 600; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 55%, #4338ca 100%);
+    color: #fff; border-radius: 22px; padding: 38px 32px; margin-bottom: 26px; box-shadow: var(--shadow);
+  }
+  .hero-tag {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+    background: rgba(255,255,255,.18); padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .hero h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+  .hero p { font-size: 15px; opacity: .92; max-width: 720px; }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px;
+  }
+  .stat {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
+    padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
+  }
+  .stat strong { font-size: 20px; display: block; line-height: 1.15; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .ch-card {
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 22px; box-shadow: var(--shadow); transition: transform .18s, border-color .18s;
+  }
+  .ch-card:hover { transform: translateY(-4px); border-color: var(--c); }
+  .ch-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .ch-badge {
+    font-size: 12px; font-weight: 800; color: var(--c); background: var(--cs);
+    border: 1px solid var(--cb); padding: 4px 10px; border-radius: 999px;
+  }
+  .ch-count { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .ch-card h2 { font-size: 18px; font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
+  .ch-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; flex: 1; }
+  .ch-meta { display: flex; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
+  .ch-best {
+    font-size: 12.5px; font-weight: 700; color: var(--c); background: var(--cs);
+    border-radius: 9px; padding: 7px 10px; margin-bottom: 14px;
+  }
+  .ch-cta { font-weight: 800; font-size: 14px; color: var(--c); }
+  .features {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow);
+  }
+  .features h3 { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 720px) { .feat-grid { grid-template-columns: 1fr; } }
+  .feat { font-size: 13.5px; color: var(--muted); }
+  .feat strong { color: var(--text); display: block; margin-bottom: 3px; }
+  footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><span class="brand-dot"></span> Triết Học Mác – Lênin Quiz</div>
+    <button class="theme-btn" id="btnTheme">Giao diện tối</button>
+  </div>
+
+  <section class="hero">
+    <span class="hero-tag">ĐẠI HỌC BÁCH KHOA – ĐHQG TP.HCM • HK243</span>
+    <h1>Hệ thống ôn tập trắc nghiệm Triết học Mác – Lênin</h1>
+    <p>Tổng hợp đầy đủ 3 chương từ bộ tài liệu LMS &amp; câu hỏi tổng kết cô Trần Thị Hoa (biên soạn: Dương Hoàng Long). Có giải thích chi tiết, chế độ thi thử, phím tắt và công cụ xuất code Azota tách riêng lời giải.</p>
+    <div class="stats">
+      <div class="stat"><strong>3</strong>Chương học</div>
+      <div class="stat"><strong>115</strong>Câu trắc nghiệm</div>
+      <div class="stat"><strong>100%</strong>Hỗ trợ điện thoại</div>
+    </div>
+  </section>
+
+  <section class="grid">
+        <a href="chuong1.html" class="ch-card" style="--c:#2563eb;--cs:#eff6ff;--cb:#bfdbfe">
+          <div class="ch-top">
+            <span class="ch-badge">Chương I</span>
+            <span class="ch-count">40 câu</span>
+          </div>
+          <h2>Khái luận về Triết học và Triết học Mác – Lênin</h2>
+          <p>Triết học, vấn đề cơ bản, các hình thức chủ nghĩa duy vật, sự ra đời triết học Mác</p>
+          <div class="ch-meta">
+            <span>LMS: 30 câu</span>
+            <span>•</span>
+            <span>Cô Hoa: 10 câu</span>
+          </div>
+          <div class="ch-best" data-key="triet_mln_chuong1_best">Chưa có lượt thi toàn bộ</div>
+          <div class="ch-cta">Vào làm bài ngay →</div>
+        </a>
+        <a href="chuong2.html" class="ch-card" style="--c:#0f766e;--cs:#f0fdfa;--cb:#99f6e4">
+          <div class="ch-top">
+            <span class="ch-badge">Chương II</span>
+            <span class="ch-count">43 câu</span>
+          </div>
+          <h2>Chủ nghĩa duy vật biện chứng</h2>
+          <p>Vật chất – ý thức, phép biện chứng duy vật, 2 nguyên lý, 3 quy luật, lý luận nhận thức</p>
+          <div class="ch-meta">
+            <span>LMS: 30 câu</span>
+            <span>•</span>
+            <span>Cô Hoa: 13 câu</span>
+          </div>
+          <div class="ch-best" data-key="triet_mln_chuong2_best">Chưa có lượt thi toàn bộ</div>
+          <div class="ch-cta">Vào làm bài ngay →</div>
+        </a>
+        <a href="chuong3.html" class="ch-card" style="--c:#4338ca;--cs:#eef2ff;--cb:#c7d2fe">
+          <div class="ch-top">
+            <span class="ch-badge">Chương III</span>
+            <span class="ch-count">32 câu</span>
+          </div>
+          <h2>Chủ nghĩa duy vật lịch sử</h2>
+          <p>Hình thái KT-XH, giai cấp – dân tộc, nhà nước, ý thức xã hội, vai trò quần chúng</p>
+          <div class="ch-meta">
+            <span>LMS: 30 câu</span>
+            <span>•</span>
+            <span>Cô Hoa: 2 câu</span>
+          </div>
+          <div class="ch-best" data-key="triet_mln_chuong3_best">Chưa có lượt thi toàn bộ</div>
+          <div class="ch-cta">Vào làm bài ngay →</div>
+        </a>
+  </section>
+
+  <section class="features">
+    <h3>Tính năng tích hợp sẵn trong mỗi chương</h3>
+    <div class="feat-grid">
+      <div class="feat"><strong>Ôn tập &amp; Thi thử</strong>Xem đáp án và giải thích ngay sau khi chọn, hoặc làm như thi thật rồi nộp bài xem điểm hệ 10 &amp; ôn lại câu sai.</div>
+      <div class="feat"><strong>Xuất Code Azota sạch sẽ</strong>Tách riêng 2 khối (Đề + *Đáp án) và (Lời giải chi tiết) để dán vào Azota không bị dính lời giải vào câu D.</div>
+      <div class="feat"><strong>Tự tạo Quiz lưu cục bộ</strong>Dán bất kỳ đề nào kiểu Azota để tự động tách lời giải và chơi ngay, dữ liệu lưu ngay trên trình duyệt.</div>
+    </div>
+  </section>
+
+  <footer>Tài liệu tổng hợp ôn tập học phần Triết học Mác – Lênin (Dự thính – HK243). Dùng offline hoặc host miễn phí trên GitHub Pages.</footer>
+</div>
+
+<script>
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    document.getElementById('btnTheme').textContent = t === 'dark' ? 'Giao diện sáng' : 'Giao diện tối';
+    localStorage.setItem('triet_mln_theme', t);
+  }
+  document.getElementById('btnTheme').addEventListener('click', () => {
+    applyTheme((document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark');
+  });
+  applyTheme(localStorage.getItem('triet_mln_theme') || 'light');
+
+  document.querySelectorAll('.ch-best').forEach(el => {
+    try {
+      const raw = localStorage.getItem(el.dataset.key);
+      if (raw) {
+        const b = JSON.parse(raw);
+        el.textContent = `Điểm cao nhất: ${b.score10}/10 (${b.correct}/${b.total} câu • ${b.date})`;
+      }
+    } catch (e) {}
+  });
+</script>
+</body>
+</html>
